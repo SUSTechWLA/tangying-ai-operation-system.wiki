@@ -6,7 +6,11 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The project is currently in v1.0 beta. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button.
+The project is currently in v1.0 beta. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. The latest code also adds a local JiMeng / Dreamina CLI MCP integration: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; when it is not enabled, the app still falls back to copyable task packages and manual upload.
+
+![Tangying sign-in screen](assets/auth-screen.png)
+
+*Real browser screenshot: user projects and run history are isolated by account; model API keys remain stored on the desktop/local side.*
 
 ![Tangying AIOS product overview](assets/product-overview.png)
 
@@ -22,6 +26,7 @@ Most AI video tools stop at "send a prompt and wait." Tangying AIOS focuses on t
 - **Two creation profiles**: short-form talking-head / knowledge videos and cinematic AIGC shot videos.
 - **Cloud + local boundary**: cloud services orchestrate the run; local tools keep files, artifacts, renders, and diagnostics on the user machine.
 - **External model handoff**: users can copy prompts and reference information to third-party model websites, then upload generated results back into the project.
+- **Optional JiMeng MCP automation**: once Dreamina CLI is installed and logged in, users can enable local JiMeng MCP so the orchestration layer can generate AIGC assets through their own Dreamina account.
 - **Traceable artifacts**: each output is tied to a project, shot, stage, and review state.
 
 If you are interested in AI-native creator tooling, local-first media workflows, HyperFrames-style video rendering, or human-in-the-loop content automation, this repository is worth following.
@@ -57,6 +62,19 @@ For story-driven or shot-based AIGC production:
 
 Best fit: stylized short films, cinematic concept videos, shot-by-shot AI video experiments.
 
+### 3. JiMeng / Dreamina MCP Asset Generation
+
+For users who want Dreamina image/video generation inside an automated workflow without handing Dreamina credentials to the cloud:
+
+- the desktop client provides an explicit opt-in install/update flow for Dreamina CLI
+- the local agent registers a JiMeng MCP provider, defaulting to `http://127.0.0.1:18180`
+- the UI can request a Dreamina login code and check login completion
+- the orchestration layer dispatches `LOCAL_MCP_TOOL_CALL` through the local runner
+- MCP tools include `jimeng.generate_image`, `jimeng.generate_video`, `jimeng.query_result`, and `jimeng.list_task`
+- Dreamina OAuth state, credits, task history, and logs stay on the user's machine
+
+If JiMeng MCP is not enabled, cinematic workflows still present a complete generation package: prompt, negative prompt, parameters, references, lock constraints, and the exact upload slot.
+
 ![External generation handoff workspace](assets/external-handoff.png)
 
 *Real browser screenshot: each shot exposes copyable prompts, reference/storyboard slots, upload actions, and registered external generation results.*
@@ -73,6 +91,8 @@ flowchart LR
   Planner --> Reviews["Review Gates<br/>approve / reject / edit / regenerate"]
   Reviews --> LocalRunner["Local Agent + Runner"]
   LocalRunner --> Tools["HyperFrames / FFmpeg / Artifact Tools"]
+  LocalRunner --> JiMeng["JiMeng MCP<br/>User-side Dreamina CLI"]
+  JiMeng --> Artifacts
   Tools --> Artifacts["Project Artifacts<br/>preview / video / package"]
   Artifacts --> Frontend
   Reviews --> External["External Model Websites<br/>optional prompt handoff"]
@@ -83,8 +103,8 @@ flowchart LR
 The architecture intentionally separates orchestration from execution:
 
 - `cloud-backend/` owns API integration, dynamic agent planning, orchestration, persistence, and cloud-side diagnostics.
-- `local-backend/` owns local files, artifact upload/readback, runner capability registration, local tools, and desktop execution.
-- `frontend/` owns the creator workspace: project start, review gates, shot assets, artifact preview, upload, and export.
+- `local-backend/` owns local files, artifact upload/readback, runner capability registration, local tools, MCP providers, and desktop execution.
+- `frontend/` owns the creator workspace: project start, review gates, shot assets, artifact preview, upload, export, and JiMeng setup.
 - `hyperframes-render-service/` provides optional local render support.
 
 ---
@@ -133,7 +153,20 @@ The goal is not to remove creative decisions from the user. The goal is to make 
 | **Local Runner** | Desktop-side executor that registers capabilities and runs local media tools. |
 | **Artifact** | A project output such as a script, prompt package, preview image, video clip, render report, or final package. |
 | **External Generation Request** | A copyable prompt/reference package for users who generate images or videos on third-party model websites. |
+| **JiMeng MCP** | A local MCP service wrapping the user's Dreamina CLI so orchestration can request AIGC image/video assets. |
 | **HyperFrames** | The local composition/render path for structured video scenes and visual packaging. |
+
+---
+
+## User-Side Boundaries
+
+For real users, the system keeps these boundaries explicit:
+
+- Base model API keys are configured by the user and stored in local agent settings, not uploaded to the cloud.
+- Dreamina CLI installation or update requires explicit user confirmation; the app does not silently install external tools.
+- Dreamina login uses the CLI OAuth/headless flow. The cloud does not store Dreamina credentials.
+- Large media files primarily stay on the user's machine; the cloud stores `local://projects/...` references and dependency metadata.
+- When a model provider, JiMeng, or local tool is unavailable, the UI presents preflight status, copyable task packages, and manual upload fallback.
 
 ---
 
@@ -165,9 +198,10 @@ The current v1.0 beta focuses on:
 - cinematic AIGC shot-video workflows
 - cloud preflight checks for selected video profiles
 - local runner capability registration
+- JiMeng MCP provider settings, status checks, login guidance, and local tool calls
 - HyperFrames preview and render handoff
 - project artifacts, review gates, and final export
-- external generation package copying and upload registration
+- external generation package copying, reference copying, and upload registration
 
 Expected beta users:
 
@@ -202,6 +236,11 @@ Start with the repository README for local development commands:
 - Desktop build: `scripts/build-local-desktop.sh`
 
 Project README: [Tangying AI Operation System](https://github.com/SUSTechWLA/tangying-ai-operation-system#readme)
+
+Core project introduction:
+
+- [Chinese project introduction](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION.md)
+- [English project introduction](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION_EN.md)
 
 ---
 

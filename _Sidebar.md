@@ -4,6 +4,8 @@
 - [English Home](English)
 - [Repository](https://github.com/SUSTechWLA/tangying-ai-operation-system)
 - [README](https://github.com/SUSTechWLA/tangying-ai-operation-system#readme)
+- [中文项目介绍](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION.md)
+- [English Intro](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION_EN.md)
 - [Issues](https://github.com/SUSTechWLA/tangying-ai-operation-system/issues)
 
 ## Highlights / 亮点
@@ -12,5 +14,6 @@
 - 影视化 AIGC shot 视频
 - Cloud orchestration
 - Local runner execution
+- JiMeng MCP
 - Human review gates
 - External model handoff

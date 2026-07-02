@@ -6,7 +6,11 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前项目处于 v1.0 内测阶段，适合创作者、内容团队和开发者验证可控的视频生产流程。
+当前项目处于 v1.0 内测阶段，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码已加入 JiMeng / Dreamina CLI 的本地 MCP 接入：用户显式授权后，系统可以把 AIGC 图片 / 视频素材生成任务交给用户自己的即梦账号执行；未启用时仍保留复制生成包和手动上传流程。
+
+![躺营登录入口](assets/auth-screen.png)
+
+*真实浏览器截图：用户登录后项目和运行记录按账号隔离，本机模型 API Key 仍只保存在桌面端。*
 
 ![躺营 AIOS 产品总览](assets/product-overview.png)
 
@@ -22,6 +26,7 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 - **两类视频创作能力**：口播 / 知识类短视频，以及影视化 AIGC shot 视频。
 - **云端 + 本地边界清晰**：云端负责任务编排，本地保留文件、产物、渲染和诊断能力。
 - **支持外部模型交付**：用户可以复制提示词和参考信息到第三方模型网站，再把生成结果回传到项目。
+- **即梦 MCP 可选自动化**：安装并登录 Dreamina CLI 后，用户可以开启本地 JiMeng MCP，让编排层调用用户自己的即梦能力生成素材。
 - **产物可追踪**：每个输出都绑定项目、shot、阶段和审核状态。
 
 如果你关注 AI 原生创作者工具、本地优先媒体工作流、HyperFrames 视频渲染或人工参与的内容自动化，这个项目值得跟进。
@@ -57,6 +62,19 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 
 适用场景：风格化短片、影视概念片、逐镜头 AI 视频实验。
 
+### 3. JiMeng / Dreamina MCP 素材生成
+
+适合希望把即梦图片 / 视频生成接入自动化流程，但又不希望把即梦账号凭据交给云端的用户：
+
+- 客户端提供显式授权的一键安装 / 更新 Dreamina CLI 入口
+- 本地注册 JiMeng MCP provider，默认 endpoint 为 `http://127.0.0.1:18180`
+- 支持即梦登录码获取和登录完成检查
+- 编排层通过本地 runner 下发 `LOCAL_MCP_TOOL_CALL`
+- 已暴露 `jimeng.generate_image`、`jimeng.generate_video`、`jimeng.query_result`、`jimeng.list_task` 等 MCP 工具
+- Dreamina OAuth、积分、任务历史和日志留在用户本机
+
+如果用户不启用 JiMeng MCP，影视化流程仍会展示完整生成包：Prompt、Negative Prompt、参数、参考图、锁定要求和上传位置都可以直接复制。
+
 ![外部模型交付工作台](assets/external-handoff.png)
 
 *真实浏览器截图：每个 shot 都有可复制提示词、参考图 / 故事板槽位、上传动作和已登记的外部生成结果。*
@@ -73,6 +91,8 @@ flowchart LR
   Planner --> Reviews["审核门<br/>通过 / 驳回 / 编辑 / 重生成"]
   Reviews --> LocalRunner["Local Agent + Runner"]
   LocalRunner --> Tools["HyperFrames / FFmpeg / 产物工具"]
+  LocalRunner --> JiMeng["JiMeng MCP<br/>用户本机即梦 CLI"]
+  JiMeng --> Artifacts
   Tools --> Artifacts["项目产物<br/>预览 / 视频 / 交付包"]
   Artifacts --> Frontend
   Reviews --> External["外部模型网站<br/>可选提示词交付"]
@@ -83,8 +103,8 @@ flowchart LR
 系统刻意把编排和执行分开：
 
 - `cloud-backend/` 负责 API 集成、动态 Agent 计划、编排、持久化和云端诊断。
-- `local-backend/` 负责本地文件、产物读写、runner 能力注册、本地工具和桌面执行。
-- `frontend/` 负责创作者工作台：项目启动、审核门、shot 资产、产物预览、上传和导出。
+- `local-backend/` 负责本地文件、产物读写、runner 能力注册、本地工具、MCP provider 和桌面执行。
+- `frontend/` 负责创作者工作台：项目启动、审核门、shot 资产、产物预览、上传、导出和即梦安装向导。
 - `hyperframes-render-service/` 提供可选的本地渲染支持。
 
 ---
@@ -133,7 +153,20 @@ sequenceDiagram
 | **Local Runner** | 桌面端执行器，注册能力并运行本地媒体工具。 |
 | **产物** | 脚本、提示词包、预览图、视频片段、渲染报告、交付包等项目输出。 |
 | **外部生成请求** | 给第三方模型网站使用的可复制提示词和参考信息包。 |
+| **JiMeng MCP** | 对接用户本机 Dreamina CLI 的本地 MCP 服务，供编排层生成 AIGC 图片或视频素材。 |
 | **HyperFrames** | 用于结构化视频场景和视觉包装的本地合成 / 渲染路径。 |
+
+---
+
+## 用户端边界
+
+真实用户拿到客户端时，系统遵循这几个边界：
+
+- 基础模型 API Key 由用户在本机设置，只保存在本地 agent 配置中，不上传云端。
+- 即梦 CLI 需要用户显式点击确认安装或更新，系统不会静默安装外部工具。
+- 即梦登录通过 Dreamina CLI 的 OAuth / headless 登录完成，云端不保存即梦凭据。
+- 大媒体文件优先保留在用户本机，云端记录 `local://projects/...` 引用和依赖关系。
+- 当模型、即梦或本地工具不可用时，页面会给出预检状态、生成包复制和手动上传兜底。
 
 ---
 
@@ -165,9 +198,10 @@ v1.0 内测重点：
 - 影视化 AIGC shot 视频工作流
 - 视频 profile 云端预检
 - local runner 能力注册
+- JiMeng MCP provider 配置、状态检测、登录引导和本地工具调用
 - HyperFrames 预览和渲染交付
 - 项目产物、审核门和最终导出
-- 外部生成包复制与上传登记
+- 外部生成包复制、参考图信息复制与上传登记
 
 适合的内测用户：
 
@@ -202,6 +236,11 @@ hyperframes-render-service/     可选本地渲染支持
 - Desktop build: `scripts/build-local-desktop.sh`
 
 项目 README：[Tangying AI Operation System](https://github.com/SUSTechWLA/tangying-ai-operation-system#readme)
+
+核心项目介绍：
+
+- [中文项目介绍](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION.md)
+- [English project introduction](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION_EN.md)
 
 ---
 
