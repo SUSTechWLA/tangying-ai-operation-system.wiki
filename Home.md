@@ -8,7 +8,7 @@ The project is currently in v1.0 beta. It is designed for creators, operators, a
 
 ![Tangying AIOS product overview](assets/product-overview.png)
 
-*Product preview: cloud orchestration, local execution, and human review are presented as one creator workspace.*
+*Real browser screenshot: the creator workspace shows cloud orchestration state, local execution status, staged roles, and a persisted beta project.*
 
 ---
 
@@ -57,7 +57,7 @@ Best fit: stylized short films, cinematic concept videos, shot-by-shot AI video 
 
 ![External generation handoff workspace](assets/external-handoff.png)
 
-*External model handoff keeps prompts, reference images, and user actions copyable, so users can work with third-party model websites without configuring API keys inside the product.*
+*Real browser screenshot: each shot exposes copyable prompts, reference/storyboard slots, upload actions, and registered external generation results.*
 
 ---
 
@@ -116,9 +116,9 @@ sequenceDiagram
 
 The goal is not to remove creative decisions from the user. The goal is to make each decision visible, reviewable, and easy to recover from.
 
-![Review and export workspace](assets/review-export.png)
+![Review gate workspace](assets/review-export.png)
 
-*Review gates and export packages keep the production process controllable from first draft to final MP4.*
+*Real browser screenshot: review gates show stage state, approval history, review focus, and downstream impact before the next role continues.*
 
 ---
 
