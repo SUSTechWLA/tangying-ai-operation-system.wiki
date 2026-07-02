@@ -98,14 +98,14 @@ MCP provider 配置存储在本地 agent config 目录，云端只通过 runner 
 ```mermaid
 sequenceDiagram
   participant Cloud as cloud-backend
-  participant Loop as localrunner.Loop
+  participant Runner as localrunner.Loop
   participant Registry as localtool.Registry
   participant MCP as localmcp.Client
   participant Tool as External MCP Server
 
-  Loop->>Cloud: register capabilities
-  Cloud-->>Loop: pending local job
-  Loop->>Registry: Execute(job.command)
+  Runner->>Cloud: register capabilities
+  Cloud-->>Runner: pending local job
+  Runner->>Registry: Execute(job.command)
   alt LOCAL_MCP_TOOL_CALL
     Registry->>MCP: CallTool(providerId, toolName, payload)
     MCP->>Tool: JSON-RPC tools/call
@@ -113,8 +113,8 @@ sequenceDiagram
   else other local tool
     Registry->>Registry: run executor
   end
-  Registry-->>Loop: local result
-  Loop-->>Cloud: report success/failure
+  Registry-->>Runner: local result
+  Runner-->>Cloud: report success/failure
 ```
 
 ## 常见改动入口
