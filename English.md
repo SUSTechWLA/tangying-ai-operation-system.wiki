@@ -226,6 +226,21 @@ hyperframes-render-service/     Optional local rendering support
 
 ---
 
+## Developer Reference
+
+The detailed developer reference is currently maintained in Chinese with exact English technical names and code paths preserved. Start here: [Developer Guide](Developer-Guide).
+
+Module pages:
+
+- [Frontend Desktop](Frontend-Desktop)
+- [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
+- [Local Backend Runner MCP](Local-Backend-Runner-MCP)
+- [Video Creation Workflows](Video-Creation-Workflows)
+- [JiMeng MCP Integration](JiMeng-MCP-Integration)
+- [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
+
+---
+
 ## Quick Start
 
 Start with the repository README for local development commands:

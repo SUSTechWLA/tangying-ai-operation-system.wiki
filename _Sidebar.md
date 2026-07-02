@@ -8,6 +8,16 @@
 - [English Intro](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/docs/PROJECT_INTRODUCTION_EN.md)
 - [Issues](https://github.com/SUSTechWLA/tangying-ai-operation-system/issues)
 
+## Developer Reference
+
+- [开发者快速上手](Developer-Guide)
+- [Frontend Desktop](Frontend-Desktop)
+- [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
+- [Local Backend Runner MCP](Local-Backend-Runner-MCP)
+- [Video Creation Workflows](Video-Creation-Workflows)
+- [JiMeng MCP Integration](JiMeng-MCP-Integration)
+- [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
+
 ## Highlights / 亮点
 
 - 口播 / 知识类视频

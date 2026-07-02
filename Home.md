@@ -226,6 +226,21 @@ hyperframes-render-service/     可选本地渲染支持
 
 ---
 
+## 开发者快速入口
+
+如果你要接手开发，建议从 [开发者快速上手](Developer-Guide) 开始，然后按模块阅读：
+
+| 模块 | 说明 |
+| --- | --- |
+| [Frontend Desktop](Frontend-Desktop) | React + Electron 导演台、审核、产物、即梦设置和前端 API client。 |
+| [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) | 云端 API、Agent Runtime、PlanCompiler、审核门和 local runner 调度。 |
+| [Local Backend Runner MCP](Local-Backend-Runner-MCP) | 本地 agent、runner loop、本地工具、artifact 文件和 MCP provider。 |
+| [Video Creation Workflows](Video-Creation-Workflows) | 口播/知识类与影视/AIGC shot 两条视频创作链路。 |
+| [JiMeng MCP Integration](JiMeng-MCP-Integration) | Dreamina CLI adapter、jimeng-mcp、LOCAL_MCP_TOOL_CALL 调用链。 |
+| [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) | VideoProject、Artifact、Review、Trace 和外部生成结果状态流。 |
+
+---
+
 ## 快速开始
 
 本地开发命令见仓库 README：
