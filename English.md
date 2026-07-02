@@ -1,0 +1,237 @@
+# Tangying AI Operation System
+
+**Language / 语言:** [中文](Home) | English
+
+> A cloud-orchestrated, local-executed AI video production system for creators who need more than a one-shot "generate video" prompt.
+
+Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
+
+The project is currently in v1.0 beta. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button.
+
+![Tangying AIOS product overview](assets/product-overview.png)
+
+*Real browser screenshot: the creator workspace shows cloud orchestration state, local execution status, staged roles, and a persisted beta project.*
+
+---
+
+## Why Watch This Project
+
+Most AI video tools stop at "send a prompt and wait." Tangying AIOS focuses on the production workflow around the prompt:
+
+- **Human-reviewable stages**: proposal, script, storyboard, preview, render, and packaging can be checked before moving downstream.
+- **Two creation profiles**: short-form talking-head / knowledge videos and cinematic AIGC shot videos.
+- **Cloud + local boundary**: cloud services orchestrate the run; local tools keep files, artifacts, renders, and diagnostics on the user machine.
+- **External model handoff**: users can copy prompts and reference information to third-party model websites, then upload generated results back into the project.
+- **Traceable artifacts**: each output is tied to a project, shot, stage, and review state.
+
+If you are interested in AI-native creator tooling, local-first media workflows, HyperFrames-style video rendering, or human-in-the-loop content automation, this repository is worth following.
+
+---
+
+## What It Can Create
+
+### 1. Talking-Head / Knowledge Videos
+
+For commentary, educational, or platform-native short videos:
+
+- topic and viewpoint clarification
+- Chinese speaking script generation
+- visual beat and card-style composition
+- HyperFrames project generation
+- local preview and MP4 rendering
+- publish package with title, description, tags, and delivery assets
+
+Best fit: knowledge videos, opinion videos, creator explainers, platform publishing drafts.
+
+### 2. Cinematic / AIGC Shot Videos
+
+For story-driven or shot-based AIGC production:
+
+- brief and script development
+- character, scene, and prop planning
+- shot breakdown and time-window planning
+- keyframe prompts and video prompts
+- reference asset packages
+- external image/video generation request handoff
+- uploaded shot results linked back into the project
+
+Best fit: stylized short films, cinematic concept videos, shot-by-shot AI video experiments.
+
+![External generation handoff workspace](assets/external-handoff.png)
+
+*Real browser screenshot: each shot exposes copyable prompts, reference/storyboard slots, upload actions, and registered external generation results.*
+
+---
+
+## How The System Works
+
+```mermaid
+flowchart LR
+  User["Creator / Operator"] --> Frontend["React + Electron Client"]
+  Frontend --> Cloud["Cloud Backend<br/>Dynamic Agent Runtime"]
+  Cloud --> Planner["Planner / Plan Guard / Compiler"]
+  Planner --> Reviews["Review Gates<br/>approve / reject / edit / regenerate"]
+  Reviews --> LocalRunner["Local Agent + Runner"]
+  LocalRunner --> Tools["HyperFrames / FFmpeg / Artifact Tools"]
+  Tools --> Artifacts["Project Artifacts<br/>preview / video / package"]
+  Artifacts --> Frontend
+  Reviews --> External["External Model Websites<br/>optional prompt handoff"]
+  External --> Upload["User Uploads Generated Media"]
+  Upload --> Artifacts
+```
+
+The architecture intentionally separates orchestration from execution:
+
+- `cloud-backend/` owns API integration, dynamic agent planning, orchestration, persistence, and cloud-side diagnostics.
+- `local-backend/` owns local files, artifact upload/readback, runner capability registration, local tools, and desktop execution.
+- `frontend/` owns the creator workspace: project start, review gates, shot assets, artifact preview, upload, and export.
+- `hyperframes-render-service/` provides optional local render support.
+
+---
+
+## Creator Workflow
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant C as Client
+  participant O as Cloud Orchestrator
+  participant L as Local Runner
+  participant E as External Model Website
+
+  U->>C: Enter video idea and duration
+  C->>O: Start video project
+  O->>O: Plan stages and compile DAG
+  O->>C: Return reviewable artifacts
+  U->>C: Approve, edit, reject, or regenerate
+  alt local rendering path
+    O->>L: Dispatch local render/tool jobs
+    L->>C: Return local artifacts and preview
+  else external generation path
+    C->>U: Copy prompt + negative prompt + references
+    U->>E: Generate image/video externally
+    U->>C: Upload result to the shot slot
+  end
+  C->>O: Register final artifacts
+  U->>C: Preview and export package
+```
+
+The goal is not to remove creative decisions from the user. The goal is to make each decision visible, reviewable, and easy to recover from.
+
+![Review gate workspace](assets/review-export.png)
+
+*Real browser screenshot: review gates show stage state, approval history, review focus, and downstream impact before the next role continues.*
+
+---
+
+## Key Concepts
+
+| Concept | Meaning |
+| --- | --- |
+| **Dynamic Agent Runtime** | Turns a video request into a staged execution plan with tools, gates, and artifacts. |
+| **Review Gate** | A human approval point before downstream generation or rendering continues. |
+| **Local Runner** | Desktop-side executor that registers capabilities and runs local media tools. |
+| **Artifact** | A project output such as a script, prompt package, preview image, video clip, render report, or final package. |
+| **External Generation Request** | A copyable prompt/reference package for users who generate images or videos on third-party model websites. |
+| **HyperFrames** | The local composition/render path for structured video scenes and visual packaging. |
+
+---
+
+## What Makes It Different
+
+### It is workflow-first
+
+Tangying AIOS treats a video as a project with stages, assets, dependencies, and approvals, not a single response from a model.
+
+### It supports real creator constraints
+
+Users may not want to configure model API keys. The system therefore supports external prompt handoff: copy the exact prompt and reference list, generate in the browser, then upload results back to the correct shot.
+
+### It keeps local execution local
+
+Rendering, local artifacts, large media files, logs, and diagnostics are handled by the desktop/local side. This makes the system friendlier for large media workflows and easier to reason about during beta testing.
+
+### It is built for iteration
+
+A rejected script, broken preview, missing shot result, or stale downstream artifact should be visible and recoverable. That is the product direction.
+
+---
+
+## Current Beta Status
+
+The current v1.0 beta focuses on:
+
+- guided image-text / talking-head video workflows
+- cinematic AIGC shot-video workflows
+- cloud preflight checks for selected video profiles
+- local runner capability registration
+- HyperFrames preview and render handoff
+- project artifacts, review gates, and final export
+- external generation package copying and upload registration
+
+Expected beta users:
+
+- solo creators testing AI-assisted video production
+- content teams building repeatable short-video workflows
+- developers exploring cloud/local agent orchestration
+- researchers interested in human-in-the-loop media generation
+
+---
+
+## Repository Map
+
+```text
+frontend/                       React + Electron creator workspace
+local-backend/                  Local agent, runner, artifacts, desktop tools
+cloud-backend/                  AIOS core backend, orchestration, agent runtime
+cloud-backend/skills/           Video creation skills and staged instructions
+cloud-backend/configs/          Runtime pipeline configuration
+skill-capabilities/             Capability-level director and package definitions
+hyperframes-render-service/     Optional local rendering support
+```
+
+---
+
+## Quick Start
+
+Start with the repository README for local development commands:
+
+- Cloud backend: `scripts/start-cloud-backend.sh`
+- Local backend: `scripts/start-local-backend.sh`
+- Frontend desktop client: `scripts/start-frontend.sh`
+- Desktop build: `scripts/build-local-desktop.sh`
+
+Project README: [Tangying AI Operation System](https://github.com/SUSTechWLA/tangying-ai-operation-system#readme)
+
+---
+
+## Roadmap
+
+Near-term direction:
+
+- smoother beta onboarding for non-technical creators
+- stronger external generation handoff packages
+- richer shot-level asset previews and validation
+- better material library reuse and film-shot learning
+- batch project workflows for repeatable creator operations
+- publish analytics and feedback loops after export
+
+Longer-term direction:
+
+- creator-specific workflow templates
+- more local media tools
+- deeper model provider abstraction
+- collaborative review flows
+- production metrics for content teams
+
+---
+
+## Get Involved
+
+If this direction is useful to you:
+
+- star the repository to follow progress
+- open issues for beta pain points or workflow ideas
+- watch the project if you care about AI video operations, local-first media tooling, or human-in-the-loop content generation
+
+Repository: [SUSTechWLA/tangying-ai-operation-system](https://github.com/SUSTechWLA/tangying-ai-operation-system)
