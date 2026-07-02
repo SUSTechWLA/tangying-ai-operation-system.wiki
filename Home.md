@@ -6,6 +6,10 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 
 The project is currently in v1.0 beta. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button.
 
+![Tangying AIOS product overview](assets/product-overview.png)
+
+*Product preview: cloud orchestration, local execution, and human review are presented as one creator workspace.*
+
 ---
 
 ## Why Watch This Project
@@ -50,6 +54,10 @@ For story-driven or shot-based AIGC production:
 - uploaded shot results linked back into the project
 
 Best fit: stylized short films, cinematic concept videos, shot-by-shot AI video experiments.
+
+![External generation handoff workspace](assets/external-handoff.png)
+
+*External model handoff keeps prompts, reference images, and user actions copyable, so users can work with third-party model websites without configuring API keys inside the product.*
 
 ---
 
@@ -107,6 +115,10 @@ sequenceDiagram
 ```
 
 The goal is not to remove creative decisions from the user. The goal is to make each decision visible, reviewable, and easy to recover from.
+
+![Review and export workspace](assets/review-export.png)
+
+*Review gates and export packages keep the production process controllable from first draft to final MP4.*
 
 ---
 
