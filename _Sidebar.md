@@ -17,6 +17,7 @@
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
+- [版本管理与发布规范](Version-Management)
 
 ## Highlights / 亮点
 

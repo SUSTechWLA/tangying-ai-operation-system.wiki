@@ -71,6 +71,8 @@ LOCAL_MCP_TOOL_CALL
 FINAL_REVIEW
 ```
 
+`LOCAL_MCP_TOOL_CALL` 是本地 Agent 内部的通用 MCP provider 桥接命令，不是给某个 CLI 单独注册的专用 tool。后续新增 CLI 能力时，应先在 `mcp/` 下实现标准 MCP server，再通过 provider 配置接入。
+
 常见 executor：
 
 | Executor | 路径 | 作用 |
@@ -89,7 +91,7 @@ FINAL_REVIEW
 | `local-backend/internal/localmcp/client.go` | JSON-RPC MCP client，支持 `tools/list` 和 `tools/call`。 |
 | `local-backend/internal/localmcp/types.go` | ProviderConfig、Tool、CallResult 类型。 |
 | `local-backend/internal/localagent/mcp_providers.go` | 保存 provider 配置、检查状态、JiMeng setup API。 |
-| `local-backend/internal/localtool/mcp_tool_call.go` | 本地工具命令 `LOCAL_MCP_TOOL_CALL` 的 executor。 |
+| `local-backend/internal/localtool/mcp_tool_call.go` | 通用 MCP provider 调用 executor。 |
 
 MCP provider 配置存储在本地 agent config 目录，云端只通过 runner 下发 providerId/toolName/payload，不保存用户的 MCP 凭据。
 
@@ -106,7 +108,7 @@ sequenceDiagram
   Runner->>Cloud: register capabilities
   Cloud-->>Runner: pending local job
   Runner->>Registry: Execute(job.command)
-  alt LOCAL_MCP_TOOL_CALL
+  alt MCP provider bridge
     Registry->>MCP: CallTool(providerId, toolName, payload)
     MCP->>Tool: JSON-RPC tools/call
     Tool-->>MCP: MCP result

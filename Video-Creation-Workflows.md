@@ -76,7 +76,7 @@ flowchart LR
 - `LOCAL_FILE_IMPORT`
 - `FFMPEG_PROBE`
 - `ARTIFACT_PACKAGE`
-- 可选：`LOCAL_MCP_TOOL_CALL`
+- 可选：`mcp_generation_runner` 通过本地 MCP provider 生成素材
 
 关键产物：
 
@@ -135,4 +135,3 @@ go test ./internal/core/worker/tool/builtin
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
-

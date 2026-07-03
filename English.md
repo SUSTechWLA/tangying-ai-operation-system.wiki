@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The project is currently in v1.0 beta. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. The latest code also adds a local JiMeng / Dreamina CLI MCP integration: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; when it is not enabled, the app still falls back to copyable task packages and manual upload.
+The current release is v0.1.0. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. Local CLI extensions now enter the system through standard MCP providers: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; when it is not enabled, the app still falls back to copyable task packages and manual upload.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -67,9 +67,9 @@ Best fit: stylized short films, cinematic concept videos, shot-by-shot AI video 
 For users who want Dreamina image/video generation inside an automated workflow without handing Dreamina credentials to the cloud:
 
 - the desktop client provides an explicit opt-in install/update flow for Dreamina CLI
-- the local agent registers a JiMeng MCP provider, defaulting to `http://127.0.0.1:18180`
+- the local agent registers a JiMeng MCP provider backed by `mcp/jimeng/server.py`
 - the UI can request a Dreamina login code and check login completion
-- the orchestration layer dispatches `LOCAL_MCP_TOOL_CALL` through the local runner
+- the orchestration layer dispatches `mcp_generation_runner` jobs through the local runner
 - MCP tools include `jimeng.generate_image`, `jimeng.generate_video`, `jimeng.query_result`, and `jimeng.list_task`
 - Dreamina OAuth state, credits, task history, and logs stay on the user's machine
 
@@ -190,15 +190,16 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ---
 
-## Current Beta Status
+## Current Release Status
 
-The current v1.0 beta focuses on:
+v0.1.0 focuses on:
 
 - guided image-text / talking-head video workflows
 - cinematic AIGC shot-video workflows
 - cloud preflight checks for selected video profiles
 - local runner capability registration
-- JiMeng MCP provider settings, status checks, login guidance, and local tool calls
+- standard MCP provider settings, status checks, login guidance, and local calls
+- JiMeng / Dreamina CLI migrated to `mcp/jimeng/server.py`
 - HyperFrames preview and render handoff
 - project artifacts, review gates, and final export
 - external generation package copying, reference copying, and upload registration
@@ -220,6 +221,7 @@ local-backend/                  Local agent, runner, artifacts, desktop tools
 cloud-backend/                  AIOS core backend, orchestration, agent runtime
 cloud-backend/skills/           Video creation skills and staged instructions
 cloud-backend/configs/          Runtime pipeline configuration
+mcp/                            Standard MCP services for CLI integrations
 skill-capabilities/             Capability-level director and package definitions
 hyperframes-render-service/     Optional local rendering support
 ```

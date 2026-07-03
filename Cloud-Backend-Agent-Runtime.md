@@ -103,7 +103,7 @@ sequenceDiagram
 - `HYPERFRAMES_SNAPSHOT`
 - `HYPERFRAMES_RENDER`
 - `LOCAL_FILE_IMPORT`
-- `LOCAL_MCP_TOOL_CALL`
+- `mcp_generation_runner`
 - `FFMPEG_PROBE`
 - `ARTIFACT_PACKAGE`
 
@@ -135,4 +135,3 @@ go test ./internal/core/worker/tool/builtin
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
-

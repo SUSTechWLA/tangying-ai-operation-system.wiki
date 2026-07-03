@@ -28,8 +28,9 @@ flowchart LR
 2. [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)：理解云端怎么把用户需求变成可执行计划。
 3. [Local Backend Runner MCP](Local-Backend-Runner-MCP)：理解本地 runner、local tools 和 MCP provider。
 4. [Video Creation Workflows](Video-Creation-Workflows)：理解两种视频类型和 profile/preflight。
-5. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成本地 MCP。
+5. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成标准 MCP provider。
 6. [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)：理解项目、产物、审核门和 trace 的状态流。
+7. [版本管理与发布规范](Version-Management)：理解 develop_go、release、README 和 tag 的协作规则。
 
 ## 仓库结构
 
@@ -48,10 +49,11 @@ cloud-backend/configs/          pipeline 配置
 
 local-backend/                  Go 本地 agent 和 runner
 local-backend/cmd/local-agent/  本地 agent 入口
-local-backend/cmd/jimeng-mcp/   JiMeng MCP HTTP server 入口
 local-backend/internal/localtool/
 local-backend/internal/localmcp/
-local-backend/internal/jimengmcp/
+
+mcp/                            标准 MCP 服务目录
+mcp/jimeng/                     JiMeng / Dreamina CLI stdio MCP server
 
 skill-capabilities/             能力包和 role agent 定义
 hyperframes-render-service/     可选 HyperFrames 渲染服务
@@ -105,14 +107,19 @@ go test ./...
 | Agent plan、审核门、工具选择、PlanCompiler | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) |
 | 本地工具、runner、文件上传、local:// artifact | [Local Backend Runner MCP](Local-Backend-Runner-MCP) |
 | 两种视频类型、profile、preflight、skill/workflow | [Video Creation Workflows](Video-Creation-Workflows) |
-| 即梦 CLI、MCP server、LOCAL_MCP_TOOL_CALL | [JiMeng MCP Integration](JiMeng-MCP-Integration) |
+| 即梦 CLI、标准 MCP provider、新 CLI 能力接入 | [JiMeng MCP Integration](JiMeng-MCP-Integration) |
+| 分支、tag、release README 更新 | [版本管理与发布规范](Version-Management) |
 | Artifact、Review、Trace、外部生成结果登记 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) |
 
 ## 分支约定
 
-- `release`：只放可上线核心代码和面向访客的 README。
-- `develop_go`：合入最新 release 后继续开发、验证和维护文档。
-- Wiki：用于项目介绍、开发者参考和模块拆解，不反向污染 release。
+- `develop_go`：开发者分支。后续需求、修复和实验都先在这里开发和验证；文档中有时口语写作 `developgo`，均指这个实际分支。
+- `release`：发布分支。只有通过验证、准备公开展示的核心代码才能合入；合入 release 时必须同步更新 README 的 `Release 更新`。
+- `main`：保留为稳定入口或后续保护分支，不直接承接日常需求。
+- `tag`：每次 release 合入后必须打版本 tag，例如 `v0.1.0`。
+- Wiki：维护项目说明、模块说明和版本管理规则；重大架构或发布规则变化必须同步更新。
+
+详细规则见 [版本管理与发布规范](Version-Management)。
 
 ## 继续阅读
 
@@ -122,4 +129,4 @@ go test ./...
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
-
+- [版本管理与发布规范](Version-Management)

@@ -6,7 +6,7 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前项目处于 v1.0 内测阶段，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码已加入 JiMeng / Dreamina CLI 的本地 MCP 接入：用户显式授权后，系统可以把 AIGC 图片 / 视频素材生成任务交给用户自己的即梦账号执行；未启用时仍保留复制生成包和手动上传流程。
+当前 release 版本为 v0.1.0，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码已将本地 CLI 扩展统一收敛到标准 MCP provider：用户显式授权后，系统可以把 AIGC 图片 / 视频素材生成任务交给用户自己的即梦账号执行；未启用时仍保留复制生成包和手动上传流程。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -67,9 +67,9 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 适合希望把即梦图片 / 视频生成接入自动化流程，但又不希望把即梦账号凭据交给云端的用户：
 
 - 客户端提供显式授权的一键安装 / 更新 Dreamina CLI 入口
-- 本地注册 JiMeng MCP provider，默认 endpoint 为 `http://127.0.0.1:18180`
+- 本地注册 JiMeng MCP provider，默认使用 `mcp/jimeng/server.py` stdio MCP server
 - 支持即梦登录码获取和登录完成检查
-- 编排层通过本地 runner 下发 `LOCAL_MCP_TOOL_CALL`
+- 编排层通过 `mcp_generation_runner` 下发 providerId / toolName / payload，由本地 Agent 调用标准 MCP provider
 - 已暴露 `jimeng.generate_image`、`jimeng.generate_video`、`jimeng.query_result`、`jimeng.list_task` 等 MCP 工具
 - Dreamina OAuth、积分、任务历史和日志留在用户本机
 
@@ -190,15 +190,16 @@ sequenceDiagram
 
 ---
 
-## 当前内测状态
+## 当前 release 状态
 
-v1.0 内测重点：
+v0.1.0 重点：
 
 - 图文 / 口播类视频工作流
 - 影视化 AIGC shot 视频工作流
 - 视频 profile 云端预检
 - local runner 能力注册
-- JiMeng MCP provider 配置、状态检测、登录引导和本地工具调用
+- 标准 MCP provider 配置、状态检测、登录引导和本地调用
+- JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`
 - HyperFrames 预览和渲染交付
 - 项目产物、审核门和最终导出
 - 外部生成包复制、参考图信息复制与上传登记
@@ -220,6 +221,7 @@ local-backend/                  本地 agent、runner、产物和桌面工具
 cloud-backend/                  AIOS core 后端、编排和 Agent Runtime
 cloud-backend/skills/           视频创作技能和阶段说明
 cloud-backend/configs/          Runtime pipeline 配置
+mcp/                            标准 MCP 服务目录，统一承载 CLI 能力接入
 skill-capabilities/             能力级 director 和工具包定义
 hyperframes-render-service/     可选本地渲染支持
 ```
@@ -236,8 +238,9 @@ hyperframes-render-service/     可选本地渲染支持
 | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) | 云端 API、Agent Runtime、PlanCompiler、审核门和 local runner 调度。 |
 | [Local Backend Runner MCP](Local-Backend-Runner-MCP) | 本地 agent、runner loop、本地工具、artifact 文件和 MCP provider。 |
 | [Video Creation Workflows](Video-Creation-Workflows) | 口播/知识类与影视/AIGC shot 两条视频创作链路。 |
-| [JiMeng MCP Integration](JiMeng-MCP-Integration) | Dreamina CLI adapter、jimeng-mcp、LOCAL_MCP_TOOL_CALL 调用链。 |
+| [JiMeng MCP Integration](JiMeng-MCP-Integration) | `mcp/jimeng/server.py`、Dreamina CLI adapter、标准 MCP provider 调用链。 |
 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) | VideoProject、Artifact、Review、Trace 和外部生成结果状态流。 |
+| [版本管理与发布规范](Version-Management) | develop_go / release / tag / README 更新规则。 |
 
 ---
 

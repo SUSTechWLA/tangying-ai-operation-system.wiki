@@ -1,0 +1,92 @@
+# 版本管理与发布规范
+
+[开发者入口](Developer-Guide) · [返回首页](Home)
+
+这页是项目后续开发和发布的固定规则。目标是让开源后的访客能从 README 看到最新 release 内容，让开发者能从 Wiki 明确分支职责，并用 tag 追踪每次可用版本。
+
+## 分支职责
+
+| 分支 | 职责 | 规则 |
+|---|---|---|
+| `develop_go` | 开发者分支 | 后续需求、修复、实验和联调都先进入这里。文档中口语写作 `developgo` 时，也指这个实际分支。 |
+| `release` | 发布分支 | 只合入通过验证、准备公开展示的核心代码。每次合入必须同步更新 README 的 `Release 更新`。 |
+| `main` | 稳定入口 | 保留为后续稳定入口或保护分支，不承接日常需求。 |
+
+禁止把临时验证目录、一次性 demo、个人脚本和未清理产物合入 `release`。当前仓库里类似 `tmp/`、`test/`、`promo/` 的本地临时目录不属于 release 内容，除非后续明确产品化。
+
+## 发布流程
+
+1. 在 `develop_go` 完成需求开发、代码评审和自动化验证。
+2. 将通过验证的核心代码合入 `release`。
+3. 更新 `README.md` 的 `Release 更新`，说明本次版本面向用户和开发者的核心变化。
+4. 更新 Wiki 中受影响的模块说明，尤其是架构、启动、MCP、版本管理规则。
+5. 在 `release` 上创建语义化版本 tag。
+6. 推送 `release` 和 tag 到远端。
+
+## README 更新要求
+
+每次合入 `release`，README 必须包含：
+
+- 当前版本号，例如 `v0.1.0`。
+- 具体日期。
+- 用户能感知的能力变化。
+- 开发者需要知道的架构变化。
+- 已删除、迁移或弃用的旧入口。
+
+README 面向首次访问仓库的人，写法要聚焦“这个版本能做什么”和“为什么可信”，不要只写内部提交细节。
+
+## Tag 规则
+
+使用语义化版本：
+
+- `v0.x.y`：内测期或接口仍可能调整的版本。
+- `v1.x.y`：公开稳定版本。
+- `x` 增加：新增较大能力或架构边界变化。
+- `y` 增加：修复、兼容性增强、小功能补充。
+
+推荐命令：
+
+```bash
+git checkout release
+git pull --ff-only
+git tag -a v0.1.0 -m "release: v0.1.0"
+git push origin release
+git push origin v0.1.0
+```
+
+如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
+
+## MCP 扩展规则
+
+后续所有 CLI 模式接入都使用标准 MCP 协议：
+
+- CLI 能力放在仓库根目录 `mcp/` 下，允许 Python、Go、Node 或其他语言实现。
+- 每个 MCP 服务自己负责包装第三方 CLI、登录态和参数转换。
+- 本系统只关心 MCP provider 注册、`tools/list`、`tools/call` 和结果归档。
+- 不再为某个 CLI 在云端或本地写专用直连 tool。
+
+当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，云端使用 `mcp_generation_runner`，本地 Agent 通过 provider 配置调用它。
+
+## 当前发布基线
+
+### v0.1.0 - 2026-07-03
+
+- 标准 MCP provider 架构成为 CLI 扩展统一入口。
+- JiMeng / Dreamina CLI 迁移到 `mcp/jimeng/server.py`。
+- 删除 Go 版即梦直连 MCP server。
+- README 已展示 release 更新内容。
+- Wiki 已补充版本管理与发布规范。
+
+## 验证要求
+
+合入 release 前至少运行：
+
+```bash
+cd local-backend && go test ./...
+cd ../cloud-backend && go test ./...
+cd ../frontend && npm run build && npm run test:director
+cd .. && python3 -m py_compile mcp/jimeng/server.py
+cd local-backend && RUN_PYTHON_MCP_INTEGRATION=1 go test ./internal/localmcp -run TestClientListsToolsFromPythonMCPServer -count=1
+```
+
+若某项验证因环境原因无法执行，必须在 release 说明或 PR 说明中写明原因和风险。
