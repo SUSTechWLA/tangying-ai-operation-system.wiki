@@ -141,6 +141,24 @@ QA 审核门中优先看三件事：
 
 如果发现问题，优先回到脚本、分镜或模板层压缩文字，而不是只调低 QA 阈值。
 
+## v0.1.4 验证记录
+
+已在 `release` 分支用新的 Video QA MCP 链路重新生成一条 42 秒、16:9 的“躺营 AI Operation System / 视频 Agent”开源上线宣传视频：
+
+| 项 | 值 |
+|---|---|
+| project | `vp-2a7f6bbb` |
+| run | `agent_run_ab917ea8-6afb-4419-822f-4c9f77c2ecad` |
+| task | `20260703231750-70707070` |
+| output | `/Users/wanglian/Library/Application Support/TangyingAIOS/projects/vp-2a7f6bbb/renders/final.mp4` |
+| duration | `42.000000` 秒 |
+| video spec | `1920x1080`，`16:9`，`30fps`，`1260` frames |
+| QA | `passed=true`，`score=100`，`shotCount=6`，`frameCount=11` |
+| repair | `repairPlan.nextAction=approve`，`repairActionCounts.PASS=6` |
+| reports | `video_frame_qa.json`、`shot_qa_reports.json`、`shot_repair_plan.json`、`contact_sheet.jpg` |
+
+这条链路覆盖了脚本审核、脚本质量门、提示词审核、提示词质量门、预览审核、渲染前审核、成片抽帧 QA 审核和发布文案审核。最终 `SHOT_QA_REPORT` 中 6 个 shot 全部 `decision=PASS`，`SHOT_REPAIR_PLAN` 结论为“所有 shot 抽帧 QA 通过，可以进入发布文案和交付”。
+
 ## v0.1.3 验证记录
 
 已用系统完整生成一条 30 秒、16:9 的“视频 Agent”开源上线宣传视频：

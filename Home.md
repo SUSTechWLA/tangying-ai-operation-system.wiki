@@ -8,6 +8,8 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 
 当前 release 版本为 v0.1.4，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码已将本地 CLI 扩展统一收敛到标准 MCP provider，并把自动化视频流水线里的成片 QA 拆成独立 Python MCP 服务：用户显式授权后，系统可以把 AIGC 图片 / 视频素材生成任务交给用户自己的即梦账号执行；系统已跑通影视化 / AIGC shot 视频从页面启动、审核、即梦 MCP 生成、素材下载、本地渲染到最终 artifact 的完整闭环，渲染后还会通过 `video_qa.analyze_video` 抽帧检查文字遮挡、字幕拥挤和画面复杂度，再给出通过、人工复看或指定 shot 返修的结论。
 
+v0.1.4 已在 `release` 分支重新生成开源上线宣传视频：`vp-2a7f6bbb` / `agent_run_ab917ea8-6afb-4419-822f-4c9f77c2ecad`，最终成片 `42s`、`1920x1080`、`16:9`，Video QA MCP 抽检 11 帧、覆盖 6 个 shot，`score=100`，`repairPlan.nextAction=approve`。
+
 ![躺营登录入口](assets/auth-screen.png)
 
 *真实浏览器截图：用户登录后项目和运行记录按账号隔离，本机模型 API Key 仍只保存在桌面端。*
@@ -206,6 +208,7 @@ v0.1.4 重点：
 - JiMeng MCP 真实提交并下载 16:9 AIGC 视频素材，最终成片可包含 MCP 生成素材、系统页面演示、字幕和音频轨
 - HyperFrames 预览和渲染交付
 - 成片 `VIDEO_FRAME_QA` 抽帧检查、contact sheet、`SHOT_QA_REPORT`、`SHOT_REPAIR_PLAN` 和 shot 级量化返修建议
+- 已在 release 分支重新生成 42 秒 16:9 开源上线宣传视频，6 个 shot 的 QA gate 全部通过
 - 项目产物、审核门和最终导出
 - 外部生成包复制、参考图信息复制与上传登记
 - 修复成功 run 状态恢复、本地 runner stale job 阻塞、最终 artifact 同步和“待回填素材”误提示问题

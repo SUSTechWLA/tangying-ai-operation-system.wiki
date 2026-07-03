@@ -75,6 +75,7 @@ git push origin v0.1.4
 - 本地 `VIDEO_FRAME_QA` 只保留路径校验、`local://` 解析和 MCP 调用，重媒体 QA 算法不再写死在 Go runner 中。
 - 成片 QA 输出稳定升级为 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN`，前端审核面板优先展示 shot 级结论、量化指标和返修建议。
 - 新增 Python MCP server 自测、Go stdio MCP 集成测试和 `VIDEO_FRAME_QA` MCP E2E 测试。
+- 已在 `release` 分支重新跑通 42 秒 16:9 视频宣传片完整链路：脚本、质量门、预览、渲染、Video QA MCP、发布文案全部成功；QA 结果 `score=100`，6 个 shot 全部 `PASS`。
 
 ### v0.1.3 - 2026-07-03
 
