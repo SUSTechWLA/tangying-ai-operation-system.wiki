@@ -69,6 +69,13 @@ git push origin v0.1.0
 
 ## 当前发布基线
 
+### v0.1.1 - 2026-07-03
+
+- 跑通影视化 / AIGC shot 视频从页面启动、审核门确认、JiMeng MCP 提交、素材下载、本地渲染到最终 artifact 的完整闭环。
+- JiMeng MCP 真实生成 16:9 AIGC 视频素材，最终宣传片可混合 MCP 素材、系统页面演示、字幕和音频。
+- 修复成功任务被旧失败状态覆盖、本地 runner 被 stale job 阻塞、最终 artifact 反复回退和产物页“待回填素材”误提示问题。
+- README 已更新到 `v0.1.1`，并补充 `develop_go` / `release` / tag 的发布规则。
+
 ### v0.1.0 - 2026-07-03
 
 - 标准 MCP provider 架构成为 CLI 扩展统一入口。

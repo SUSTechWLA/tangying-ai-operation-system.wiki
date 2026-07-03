@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.0. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. Local CLI extensions now enter the system through standard MCP providers: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; when it is not enabled, the app still falls back to copyable task packages and manual upload.
+The current release is v0.1.1. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. Local CLI extensions now enter the system through standard MCP providers: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; when it is not enabled, the app still falls back to copyable task packages and manual upload. This release has verified the cinematic / AIGC shot workflow from page input, review gates, JiMeng MCP generation, asset download, local rendering, and final artifact delivery.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -192,7 +192,7 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.0 focuses on:
+v0.1.1 focuses on:
 
 - guided image-text / talking-head video workflows
 - cinematic AIGC shot-video workflows
@@ -200,9 +200,11 @@ v0.1.0 focuses on:
 - local runner capability registration
 - standard MCP provider settings, status checks, login guidance, and local calls
 - JiMeng / Dreamina CLI migrated to `mcp/jimeng/server.py`
+- real JiMeng MCP 16:9 AIGC video submission and download, with final videos able to include MCP-generated clips, product page demonstrations, captions, and audio
 - HyperFrames preview and render handoff
 - project artifacts, review gates, and final export
 - external generation package copying, reference copying, and upload registration
+- fixes for successful run recovery, stale local runner jobs, final artifact synchronization, and misleading pending-material banners after MCP-generated clips are available
 
 Expected beta users:
 
