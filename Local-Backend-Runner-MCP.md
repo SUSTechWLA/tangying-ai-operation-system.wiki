@@ -65,6 +65,7 @@ HYPERFRAMES_RENDER
 HYPERFRAMES_LINT
 HYPERFRAMES_SNAPSHOT
 FFMPEG_PROBE
+VIDEO_FRAME_QA
 ARTIFACT_PACKAGE
 LOCAL_FILE_IMPORT
 LOCAL_MCP_TOOL_CALL
@@ -82,6 +83,7 @@ FINAL_REVIEW
 | Local file import | `internal/localtool/local_file_import.go` | 把用户上传文件登记成 local artifact。 |
 | MCP tool call | `internal/localtool/mcp_tool_call.go` | 调用本机 MCP provider。 |
 | FFmpeg probe | `internal/localtool/ffmpeg_probe.go` | 检测视频文件。 |
+| Video frame QA | `internal/localtool/video_frame_qa.go` | 对最终视频抽帧，输出 contact sheet、逐帧指标、shot 级结论和返修计划。 |
 | Artifact package | `internal/localtool/artifact_package.go` | 打包交付物。 |
 
 ## MCP provider 管理
@@ -124,6 +126,7 @@ sequenceDiagram
 | 需求 | 修改位置 | 测试 |
 |---|---|---|
 | 新增本地命令 | `localtool/registry.go`、`localtool/bootstrap.go` | `go test ./internal/localtool` |
+| 调整视频 QA 指标或返修计划 | `localtool/video_frame_qa.go` | `go test ./internal/localtool` |
 | 新增本地 API | `localagent/server.go` | `go test ./internal/localagent` |
 | 改 runner 协议 | `localrunner/client.go`、`localrunner/loop.go` | `go test ./internal/localrunner` |
 | 改 MCP provider 配置 | `localagent/mcp_providers.go`、`localmcp/client.go` | `go test ./internal/localagent ./internal/localmcp` |
@@ -141,6 +144,7 @@ go run ./cmd/local-agent --addr 127.0.0.1:18080
 
 ## 继续阅读
 
+- [视频抽帧 QA](Video-Frame-QA)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)

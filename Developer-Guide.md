@@ -28,9 +28,10 @@ flowchart LR
 2. [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)：理解云端怎么把用户需求变成可执行计划。
 3. [Local Backend Runner MCP](Local-Backend-Runner-MCP)：理解本地 runner、local tools 和 MCP provider。
 4. [Video Creation Workflows](Video-Creation-Workflows)：理解两种视频类型和 profile/preflight。
-5. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成标准 MCP provider。
-6. [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)：理解项目、产物、审核门和 trace 的状态流。
-7. [版本管理与发布规范](Version-Management)：理解 develop_go、release、README 和 tag 的协作规则。
+5. [视频抽帧 QA](Video-Frame-QA)：理解成片抽帧、shot 级指标和返修计划。
+6. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成标准 MCP provider。
+7. [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)：理解项目、产物、审核门和 trace 的状态流。
+8. [版本管理与发布规范](Version-Management)：理解 develop_go、release、README 和 tag 的协作规则。
 
 ## 仓库结构
 
@@ -107,6 +108,7 @@ go test ./...
 | Agent plan、审核门、工具选择、PlanCompiler | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) |
 | 本地工具、runner、文件上传、local:// artifact | [Local Backend Runner MCP](Local-Backend-Runner-MCP) |
 | 两种视频类型、profile、preflight、skill/workflow | [Video Creation Workflows](Video-Creation-Workflows) |
+| 成片抽帧 QA、shot 级指标、返修计划 | [视频抽帧 QA](Video-Frame-QA) |
 | 即梦 CLI、标准 MCP provider、新 CLI 能力接入 | [JiMeng MCP Integration](JiMeng-MCP-Integration) |
 | 分支、tag、release README 更新 | [版本管理与发布规范](Version-Management) |
 | Artifact、Review、Trace、外部生成结果登记 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) |
@@ -116,7 +118,8 @@ go test ./...
 - `develop_go`：开发者分支。后续需求、修复和实验都先在这里开发和验证；文档中有时口语写作 `developgo`，均指这个实际分支。
 - `release`：发布分支。只有通过验证、准备公开展示的核心代码才能合入；合入 release 时必须同步更新 README 的 `Release 更新`。
 - `main`：保留为稳定入口或后续保护分支，不直接承接日常需求。
-- `tag`：每次 release 合入后必须打版本 tag，例如 `v0.1.0`。
+- `tag`：每次 release 合入后必须打版本 tag，例如 `v0.1.3`。
+- 当前发布基线：`v0.1.3`，包含 shot 级视频 QA 和返修计划。
 - Wiki：维护项目说明、模块说明和版本管理规则；重大架构或发布规则变化必须同步更新。
 
 详细规则见 [版本管理与发布规范](Version-Management)。
@@ -127,6 +130,7 @@ go test ./...
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [视频抽帧 QA](Video-Frame-QA)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
 - [版本管理与发布规范](Version-Management)

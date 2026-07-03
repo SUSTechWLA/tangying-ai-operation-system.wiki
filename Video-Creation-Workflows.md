@@ -39,7 +39,8 @@ flowchart LR
   Review --> HyperFrames["HyperFrames 项目"]
   HyperFrames --> Snapshot["预览快照"]
   Snapshot --> Render["最终渲染"]
-  Render --> Package["交付包 / 发布文案"]
+  Render --> VisualQA["VIDEO_FRAME_QA<br/>抽帧与 shot 级 QA"]
+  VisualQA --> Package["交付包 / 发布文案"]
 ```
 
 本地工具依赖：
@@ -47,6 +48,7 @@ flowchart LR
 - `HYPERFRAMES_PROJECT_GENERATE`
 - `HYPERFRAMES_SNAPSHOT`
 - `HYPERFRAMES_RENDER`
+- `VIDEO_FRAME_QA`
 - `FFMPEG_PROBE`
 - `ARTIFACT_PACKAGE`
 
@@ -54,7 +56,29 @@ flowchart LR
 
 - 口播脚本质量：看 `video_creation_external_tools.go` 中脚本/知识类工具。
 - 画面结构：看 HyperFrames project executor 和前端预览/导出页。
+- 成片质量：看 `VIDEO_FRAME_QA` executor、`visual_qa` 审核门和 [视频抽帧 QA](Video-Frame-QA)。
 - 发布文案：看 `buildPublishCopies` 和 publish copy artifact。
+
+## 成片视觉 QA / Shot 级返修
+
+动态视频计划会在最终渲染节点后自动补入 `visual_qa`。这个节点调用本地 `VIDEO_FRAME_QA`，对 `final.mp4` 抽帧并结合 `shotList` 汇总每个 shot 的质量状态。
+
+关键输出：
+
+| 字段 | 说明 |
+|---|---|
+| `frames` | 单帧采样结果，包含时间点、文件路径、局部指标和问题列表。 |
+| `contactSheet` | 多帧合成预览图，方便人工快速扫完整条视频。 |
+| `metricSummary` | 全片级指标，包含左上文字区、底部三分之一区域和全帧复杂度。 |
+| `shotSummaries` | 每个 shot 的帧数、采样时间、分数、问题数量、结论和修复建议。 |
+| `repairPlan` | 聚合后的下一步动作：`approve`、`manual_review` 或 `regenerate_shots`。 |
+| `needsRegeneration` | 顶层布尔值，下游可据此决定是否进入返修重生成。 |
+
+QA 不是只给一个总分。自动化视频流水线要尽量做到“发现问题 -> 定位 shot -> 给出修复方向 -> 再生成”，因此每个 shot 都需要输出明确结论。典型结论包括：
+
+- 左上文字区过密：减少品牌角标、镜头编号或页面原始文字。
+- 底部三分之一区域拥挤：压缩字幕、移开 CTA、减少多层标题。
+- 全帧复杂度过高：降低背景文字密度，给主体留出更清晰的视觉层级。
 
 ## 影视化 / AIGC Shot 链路
 
@@ -115,6 +139,7 @@ flowchart LR
 | 调整 shot 生成策略 | `generation_plan.go`、`render_strategy.go` | `go test ./internal/agents/video/service` |
 | 调整 PlanCompiler 注入阶段 | `plan_compiler.go` | `go test ./internal/core/agentruntime` |
 | 调整外部生成请求格式 | `video_creation_external_tools.go`、前端生成包 helper | 前后端对应测试 |
+| 调整成片视觉 QA / shot 返修策略 | `video_frame_qa.go`、`plan_compiler.go`、`video_creation_external_tools.go` | `go test ./internal/localtool ./internal/core/agentruntime ./internal/core/worker/tool/builtin` |
 | 调整预检规则 | `preflight.go`、`buildEnvironmentChecklist` | `go test ./internal/core/localrunner`、`npm run test:director` |
 
 ## 验证命令
@@ -128,6 +153,9 @@ go test ./internal/agents/video/...
 go test ./internal/core/agentruntime
 go test ./internal/core/localrunner
 go test ./internal/core/worker/tool/builtin
+
+cd ../local-backend
+go test ./internal/localtool
 ```
 
 ## 继续阅读
@@ -135,3 +163,4 @@ go test ./internal/core/worker/tool/builtin
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
+- [视频抽帧 QA](Video-Frame-QA)

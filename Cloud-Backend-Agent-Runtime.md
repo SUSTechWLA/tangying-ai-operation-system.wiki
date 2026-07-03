@@ -105,6 +105,7 @@ sequenceDiagram
 - `LOCAL_FILE_IMPORT`
 - `mcp_generation_runner`
 - `FFMPEG_PROBE`
+- `VIDEO_FRAME_QA`
 - `ARTIFACT_PACKAGE`
 
 ## 常见改动入口
@@ -113,6 +114,7 @@ sequenceDiagram
 |---|---|---|
 | 增加 Agent 编译规则 | `internal/core/agentruntime/plan_compiler.go` | `go test ./internal/core/agentruntime` |
 | 增加工具 manifest | `internal/core/worker/tool/builtin/video_creation_external_tools.go` | `go test ./internal/core/worker/tool/builtin` |
+| 调整 render 后视觉 QA 或 shot 返修输出 | `plan_compiler.go`、`video_creation_external_tools.go` | `go test ./internal/core/agentruntime ./internal/core/worker/tool/builtin` |
 | 调整本地 runner preflight | `internal/core/localrunner/preflight.go` | `go test ./internal/core/localrunner` |
 | 改审核门行为 | `internal/core/agentruntime/handler_review_test.go`、`internal/core/workflow/stage_approval.go` | 相关 package tests |
 | 改 video project API | `internal/agents/video/handler/`、`internal/agents/video/service/` | `go test ./internal/agents/video/...` |
@@ -133,5 +135,6 @@ go test ./internal/core/worker/tool/builtin
 ## 继续阅读
 
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [视频抽帧 QA](Video-Frame-QA)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)

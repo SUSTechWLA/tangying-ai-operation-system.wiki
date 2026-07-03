@@ -27,7 +27,7 @@
 
 每次合入 `release`，README 必须包含：
 
-- 当前版本号，例如 `v0.1.0`。
+- 当前版本号，例如 `v0.1.3`。
 - 具体日期。
 - 用户能感知的能力变化。
 - 开发者需要知道的架构变化。
@@ -49,9 +49,9 @@ README 面向首次访问仓库的人，写法要聚焦“这个版本能做什�
 ```bash
 git checkout release
 git pull --ff-only
-git tag -a v0.1.0 -m "release: v0.1.0"
+git tag -a v0.1.3 -m "release: v0.1.3"
 git push origin release
-git push origin v0.1.0
+git push origin v0.1.3
 ```
 
 如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
@@ -69,12 +69,28 @@ git push origin v0.1.0
 
 ## 当前发布基线
 
+### v0.1.3 - 2026-07-03
+
+- 自动化视频流水线新增 shot 级成片视觉 QA。
+- `VIDEO_FRAME_QA` 在最终渲染后输出抽帧图片、contact sheet、JSON 报告、`shotSummaries` 和 `repairPlan`。
+- 每个 shot 都有 `metricSummary`、`score`、`passed`、`needsRegeneration`、`conclusion` 和 `recommendations`。
+- QA 结论统一为 `approve`、`manual_review` 或 `regenerate_shots`，便于后续自动返修和人工复看。
+- 已通过系统完整生成 30 秒 16:9 “视频 Agent”宣传视频，QA 得分 100，`repairPlan.nextAction=approve`。
+
+### v0.1.2 - 2026-07-03
+
+- 动态视频计划在 render 后自动插入 `visual_qa`。
+- 本地 `VIDEO_FRAME_QA` 输出 JSON 报告、抽帧图片和 contact sheet。
+- QA 审核门阻断 publish，人工确认后才继续发布文案。
+- 本地 artifact 的 `localPath` 可被下游本地工具解析为真实视频路径。
+
 ### v0.1.1 - 2026-07-03
 
 - 跑通影视化 / AIGC shot 视频从页面启动、审核门确认、JiMeng MCP 提交、素材下载、本地渲染到最终 artifact 的完整闭环。
 - JiMeng MCP 真实生成 16:9 AIGC 视频素材，最终宣传片可混合 MCP 素材、系统页面演示、字幕和音频。
 - 修复成功任务被旧失败状态覆盖、本地 runner 被 stale job 阻塞、最终 artifact 反复回退和产物页“待回填素材”误提示问题。
 - README 已更新到 `v0.1.1`，并补充 `develop_go` / `release` / tag 的发布规则。
+- 统一 CLI 能力走标准 MCP provider 接入，并为 JiMeng / Dreamina CLI 保留本地凭据和本地调用边界。
 
 ### v0.1.0 - 2026-07-03
 

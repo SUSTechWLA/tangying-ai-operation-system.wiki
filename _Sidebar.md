@@ -15,6 +15,7 @@
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [视频抽帧 QA](Video-Frame-QA)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
 - [版本管理与发布规范](Version-Management)
@@ -26,5 +27,6 @@
 - Cloud orchestration
 - Local runner execution
 - JiMeng MCP
+- Shot-level video QA
 - Human review gates
 - External model handoff
