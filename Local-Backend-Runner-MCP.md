@@ -10,7 +10,7 @@
 - 按用户 token/device id 注册 cloud local runner。
 - 拉取云端下发的本地任务，并调用本地工具 registry 执行。
 - 维护本地文件和 `local://projects/...` 引用。
-- 读取/调用已注册 MCP provider，例如 JiMeng MCP。
+- 读取/调用已注册 MCP provider，例如 JiMeng MCP；内置视频 QA 也通过标准 stdio MCP server 执行。
 
 ## 主入口
 
@@ -83,7 +83,7 @@ FINAL_REVIEW
 | Local file import | `internal/localtool/local_file_import.go` | 把用户上传文件登记成 local artifact。 |
 | MCP tool call | `internal/localtool/mcp_tool_call.go` | 调用本机 MCP provider。 |
 | FFmpeg probe | `internal/localtool/ffmpeg_probe.go` | 检测视频文件。 |
-| Video frame QA | `internal/localtool/video_frame_qa.go` | 对最终视频抽帧，输出 contact sheet、逐帧指标、shot 级结论和返修计划。 |
+| Video frame QA | `internal/localtool/video_frame_qa.go` + `mcp/video_qa/server.py` | Go executor 做路径校验和 MCP 调用，Python MCP server 对最终视频抽帧，输出 contact sheet、逐帧指标、shot 级结论和返修计划。 |
 | Artifact package | `internal/localtool/artifact_package.go` | 打包交付物。 |
 
 ## MCP provider 管理
@@ -126,7 +126,7 @@ sequenceDiagram
 | 需求 | 修改位置 | 测试 |
 |---|---|---|
 | 新增本地命令 | `localtool/registry.go`、`localtool/bootstrap.go` | `go test ./internal/localtool` |
-| 调整视频 QA 指标或返修计划 | `localtool/video_frame_qa.go` | `go test ./internal/localtool` |
+| 调整视频 QA 指标或返修计划 | `mcp/video_qa/server.py`，必要时同步 `localtool/video_frame_qa.go` 的桥接参数 | `python3 mcp/video_qa/test_server.py`；`RUN_VIDEO_QA_MCP_E2E=1 go test ./internal/localtool -run TestVideoFrameQAExecutorRunsDefaultVideoQAMCPServer -count=1` |
 | 新增本地 API | `localagent/server.go` | `go test ./internal/localagent` |
 | 改 runner 协议 | `localrunner/client.go`、`localrunner/loop.go` | `go test ./internal/localrunner` |
 | 改 MCP provider 配置 | `localagent/mcp_providers.go`、`localmcp/client.go` | `go test ./internal/localagent ./internal/localmcp` |
@@ -137,6 +137,13 @@ sequenceDiagram
 ```bash
 cd local-backend
 go test ./...
+
+# 验证内置 Video QA MCP
+cd ..
+python3 mcp/video_qa/test_server.py
+cd local-backend
+RUN_PYTHON_MCP_INTEGRATION=1 go test ./internal/localmcp -run TestClientListsToolsFromVideoQAPythonMCPServer -count=1
+RUN_VIDEO_QA_MCP_E2E=1 go test ./internal/localtool -run TestVideoFrameQAExecutorRunsDefaultVideoQAMCPServer -count=1
 
 # 启动本地 agent
 go run ./cmd/local-agent --addr 127.0.0.1:18080

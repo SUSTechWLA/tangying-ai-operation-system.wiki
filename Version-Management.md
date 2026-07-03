@@ -27,7 +27,7 @@
 
 每次合入 `release`，README 必须包含：
 
-- 当前版本号，例如 `v0.1.3`。
+- 当前版本号，例如 `v0.1.4`。
 - 具体日期。
 - 用户能感知的能力变化。
 - 开发者需要知道的架构变化。
@@ -49,9 +49,9 @@ README 面向首次访问仓库的人，写法要聚焦“这个版本能做什�
 ```bash
 git checkout release
 git pull --ff-only
-git tag -a v0.1.3 -m "release: v0.1.3"
+git tag -a v0.1.4 -m "release: v0.1.4"
 git push origin release
-git push origin v0.1.3
+git push origin v0.1.4
 ```
 
 如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
@@ -65,9 +65,16 @@ git push origin v0.1.3
 - 本系统只关心 MCP provider 注册、`tools/list`、`tools/call` 和结果归档。
 - 不再为某个 CLI 在云端或本地写专用直连 tool。
 
-当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，云端使用 `mcp_generation_runner`，本地 Agent 通过 provider 配置调用它。
+当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，Video QA 已迁移到 `mcp/video_qa/server.py`；云端使用 `mcp_generation_runner` 或稳定本地命令触发，具体 CLI / 媒体能力由本地 Agent 通过标准 MCP provider 或内置 stdio MCP 桥接调用。
 
 ## 当前发布基线
+
+### v0.1.4 - 2026-07-03
+
+- 视频抽帧 QA 拆成标准 Python MCP 服务：`mcp/video_qa/server.py` 暴露 `video_qa.analyze_video`。
+- 本地 `VIDEO_FRAME_QA` 只保留路径校验、`local://` 解析和 MCP 调用，重媒体 QA 算法不再写死在 Go runner 中。
+- 成片 QA 输出稳定升级为 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN`，前端审核面板优先展示 shot 级结论、量化指标和返修建议。
+- 新增 Python MCP server 自测、Go stdio MCP 集成测试和 `VIDEO_FRAME_QA` MCP E2E 测试。
 
 ### v0.1.3 - 2026-07-03
 
@@ -110,6 +117,8 @@ cd ../cloud-backend && go test ./...
 cd ../frontend && npm run build && npm run test:director
 cd .. && python3 -m py_compile mcp/jimeng/server.py
 cd local-backend && RUN_PYTHON_MCP_INTEGRATION=1 go test ./internal/localmcp -run TestClientListsToolsFromPythonMCPServer -count=1
+cd .. && python3 mcp/video_qa/test_server.py && python3 -m py_compile mcp/video_qa/server.py
+cd local-backend && RUN_VIDEO_QA_MCP_E2E=1 go test ./internal/localtool -run TestVideoFrameQAExecutorRunsDefaultVideoQAMCPServer -count=1
 ```
 
 若某项验证因环境原因无法执行，必须在 release 说明或 PR 说明中写明原因和风险。
