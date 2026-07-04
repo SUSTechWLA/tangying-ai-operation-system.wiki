@@ -1,169 +1,190 @@
-# 版本管理与发布规范
+# 版本管理 Wiki
 
-[开发者入口](Developer-Guide) · [返回首页](Home)
+本文是仓库内的 Wiki 源文档。GitHub Wiki 更新时应与本文保持一致。
 
-这页是项目后续开发和发布的固定规则。目标是让开源后的访客能从 README 看到最新 release 内容，让开发者能从 Wiki 明确分支职责，并用 tag 追踪每次可用版本。
+## 分支角色
 
-## 分支职责
-
-| 分支 | 职责 | 规则 |
+| 分支 | 定位 | 使用规则 |
 |---|---|---|
-| `develop_go` | 开发者分支 | 后续需求、修复、实验和联调都先进入这里。文档中口语写作 `developgo` 时，也指这个实际分支。 |
-| `release` | 发布分支 | 只合入通过验证、准备公开展示的核心代码。每次合入必须同步更新 README 当前摘要、`CHANGELOG.md` 和 `docs/RELEASE_STATUS.md`。 |
-| `main` | 稳定入口 | 保留为后续稳定入口或保护分支，不承接日常需求。 |
+| `develop_go` | 开发者分支，口头简称 `developgo` | Go/核心系统、云端编排、本地 runner、桌面端联调都先进入这里 |
+| `feature/*` | 功能分支 | 从 `develop_go` 拉出，完成后合回 `develop_go` |
+| `hotfix/*` | 发布修复分支 | 从 `release` 或当前 tag 拉出，只修阻断问题 |
+| `release` | 发布分支 | 只接收已验证的核心代码和发布文档 |
 
-禁止把临时验证目录、一次性 demo、个人脚本和未清理产物合入 `release`。当前仓库里类似 `tmp/`、`test/`、`promo/` 的本地临时目录不属于 release 内容，除非后续明确产品化。
+`release` 不直接承载日常开发。临时脚本、渲染缓存、E2E 产物、测试账号 token 不进入 `release` 提交。
 
-## 发布流程
+## 合入 release 的硬性要求
 
-1. 在 `develop_go` 完成需求开发、代码评审和自动化验证。
-2. 将通过验证的核心代码合入 `release`。
-3. 更新 `CHANGELOG.md`，追加本次版本面向用户和开发者的核心变化。
-4. 更新 `docs/RELEASE_STATUS.md`，说明当前版本可用性、内测门槛和已知限制。
-5. 更新 `README.md` 当前版本摘要和关键文档入口，不在 README 堆完整历史。
-6. 更新 Wiki 中受影响的模块说明，尤其是架构、启动、MCP、版本管理规则。
-7. 在 `release` 上创建语义化版本 tag。
-8. 推送 `release` 和 tag 到远端。
+合入 `release` 前必须完成：
 
-## 发布文档职责
-
-每次合入 `release`，固定维护四类入口：
-
-| 入口 | 职责 |
-|---|---|
-| `README.md` | 仓库入口页，只保留当前版本摘要、快速开始和关键链接。 |
-| `CHANGELOG.md` | 完整版本历史，按版本追加用户可读更新。 |
-| `docs/RELEASE_STATUS.md` | 当前版本能否内测、readiness gate、真实 AIGC/fallback 判断和已知限制。 |
-| GitHub Wiki | 当前架构、流程、启动和模块说明，不维护首页 release 流水账。 |
-
-README 面向首次访问仓库的人，写法要聚焦“这个项目是什么、当前是否可用、怎么开始、去哪看细节”，不要写成历史时间线。
+1. 核心链路验证通过，至少包含相关 Go 单测、前端逻辑测试和构建。
+2. `CHANGELOG.md` 追加本次版本的用户可读更新内容。
+3. `docs/RELEASE_STATUS.md` 更新当前版本可用性、内测门槛和已知限制。
+4. README 只保留当前版本摘要和核心文档入口，不追加完整历史流水账。
+5. Wiki 源文档同步更新。涉及架构、流程、版本规则、MCP 或 QA 的改动都要写入 `docs/`。
+6. 只 stage 本次发布需要的源码和文档，不 stage `tmp/`、`promo/`、本地渲染产物或用户私有配置。
+7. 合并到 `release` 后创建语义化 tag。
 
 ## Tag 规则
 
 使用语义化版本：
 
-- `v0.x.y`：内测期或接口仍可能调整的版本。
-- `v1.x.y`：公开稳定版本。
-- `x` 增加：新增较大能力或架构边界变化。
-- `y` 增加：修复、兼容性增强、小功能补充。
+| 类型 | 示例 | 场景 |
+|---|---|---|
+| patch | `v0.1.3` | bugfix、小功能、文档和兼容增强 |
+| minor | `v0.2.0` | 新增稳定用户能力或较大工作流能力 |
+| major | `v1.0.0` | 对外 API、数据结构或使用方式出现破坏性变化 |
 
-推荐命令：
+tag 必须指向 `release` 上的发布提交。不要移动已发布 tag；如果发布内容有误，创建新的 patch 版本。
 
-```bash
-git checkout release
-git pull --ff-only
-git tag -a v0.1.10 -m "release: v0.1.10"
-git push origin release
-git push origin v0.1.10
-```
+## 发布记录规范
 
-如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
+发布记录采用三个固定入口：
 
-## MCP 扩展规则
+| 文件 | 职责 |
+|---|---|
+| `README.md` | 入口页，只保留当前版本摘要、快速开始和文档链接。 |
+| `CHANGELOG.md` | 完整版本历史，按版本追加 `Added`、`Changed`、`Fixed`、`Security` 等分组。 |
+| `docs/RELEASE_STATUS.md` | 当前版本能否内测、readiness gate、真实 AIGC 与 fallback 判断、已知限制。 |
 
-后续所有 CLI 模式接入都使用标准 MCP 协议：
+`CHANGELOG.md` 的每条说明应回答：
 
-- CLI 能力放在仓库根目录 `mcp/` 下，允许 Python、Go、Node 或其他语言实现。
-- 每个 MCP 服务自己负责包装第三方 CLI、登录态和参数转换。
-- 本系统只关心 MCP provider 注册、`tools/list`、`tools/call` 和结果归档。
-- 不再为某个 CLI 在云端或本地写专用直连 tool。
+- 用户现在能做什么。
+- 哪些阻断问题被修复。
+- 是否影响使用方式、配置方式或兼容性。
+- 是否需要重新启动 cloud backend、local agent 或 frontend。
 
-当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，Video QA 已迁移到 `mcp/video_qa/server.py`；云端使用 `mcp_generation_runner` 或稳定本地命令触发，具体 CLI / 媒体能力由本地 Agent 通过标准 MCP provider 或内置 stdio MCP 桥接调用。
+Wiki 首页不维护完整 release 流水账，只展示当前状态并链接到 release status 和 changelog。
 
-## 当前发布基线
+## 当前发布检查清单
 
-### v0.1.10 - 2026-07-04
+v0.1.11 对应能力：
 
-- Closed beta runbook 已进入 Wiki：覆盖 cloud backend、local agent、frontend/Electron、HyperFrames Render Service、FFmpeg、MCP provider、JiMeng/Dreamina、OpenAI-compatible model provider、日志、诊断包和 fallback 判断。
-- 新增 beta smoke、fallback fixture 和 readiness gate：无真实 AIGC provider 时可以验证 fallback 预览、artifact provenance、shot QA report 和 repairPlan；真实创作者内测必须运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
-- Artifact provenance 统一增加 `schemaVersion`、`sourceType`、`providerName`、`providerJobId`、`fallbackReason`、`isFallback`、`generatedAt`、`inputPromptHash` 和 `sourceArtifactIds`。
-- Video QA MCP 输出结构化 shot report、决策枚举和机器可读 `repairPlan`，可指导 AIGC 重生成、带参考重生成、HTML 重渲染、FFmpeg recomposite、prompt 修订或人工审核。
-- Local agent 新增 `beta-diagnostics.zip` 导出，包含脱敏环境、日志、MCP provider 状态、artifact manifest、QA 报告和失败栈索引，默认不打包用户原始素材。
-- Release/production 启动增加安全 fail-fast：拒绝弱 auth secret、默认数据库/MinIO/admin token、通配 CORS、禁用 sandbox 或启用 sandbox fallback。
+- Closed beta shot split policy 已固定：`minShotDurationSec=3`、`maxShotDurationSec=15`、`preferredShotDurationSec=6-8`、`splitByScriptSemantics=true`、`splitByVisualChange=true`。
+- Time window planner 会按脚本语义、场景、主体、动作、camera/shot size、framing、情绪和画面变化切分；超过 15 秒强制继续拆分，短于 3 秒只在连续且合并后不超过 15 秒时合并。
+- Shot 数据结构已覆盖 `startSec` / `endSec`、`scriptSegmentId`、narration、screen text、scene、subject、action、camera、shot size、framing、focal length hint、visual change reason、continuity、render strategy、artifact refs、QA status、accepted candidate、candidate QA report 和 repair plans。
+- Shot QA repair loop 已显式建模：candidate 按 `attemptIndex` 追加，失败 candidate 不覆盖旧结果；达到 `maxRepairAttemptsPerShot=3` 后进入 `HUMAN_REVIEW_REQUIRED`。
+- RepairPlan 已支持 `preserve`、`lockedDimensions`、`repairTargets`、`promptPatch`、`renderStrategyPatch` 和 `nextToolCall`，通过维度默认锁定，只修失败项。
+- Final assembly gate 只消费 accepted shot candidate，FFmpeg concat 前统一 resolution、fps、pixel format 和 codec；voiceover、BGM ducking、最终字幕、响度、转码和 final QA 都在全局时间轴处理。
+- Diagnostics zip 和 fallback fixture 已覆盖 shot list、shot split report、duration validation、candidates、QA reports、repair plans、accepted shots、assembly plan、subtitle timeline、audio mix plan、final QA report、artifact manifest 和 provenance summary。
+- Director Studio shot card 和项目总览已展示 duration、QA、attempts、latest candidate、repair action、locked dimensions、accepted candidate、source/fallback、assembly eligibility、final assembly、final QA 和 provenance summary。
 
-### v0.1.9 - 2026-07-04
+发布 v0.1.11 tag 前必须确认：
 
-- AIGC 视频生成前 preflight QA 已进入 release：不清晰 prompt、内部工程标签和不可用参考素材会被阻断，不调用 JiMeng/Dreamina。
-- 发布链路加固：CI、Go test/vet、前端 lint/build、Electron runtime 测试、HyperFrames Render Service build、生产依赖审计和 root smoke 均纳入验证。
+1. README 只保留 v0.1.11 当前版本摘要，release badge 已更新。
+2. `CHANGELOG.md` 已追加 v0.1.11 历史记录。
+3. `docs/RELEASE_STATUS.md` 已更新当前可用性判断。
+4. `docs/BETA_RUNBOOK.md`、`docs/video-frame-qa.md` 和本文已同步 closed beta shot pipeline 状态。
+5. `cd cloud-backend && go test ./...`、`cd local-backend && go test ./...`、`cd frontend && npm run test:director && npm run build` 通过。
+6. `python3 -m unittest scripts/test_beta_readiness.py` 和 `python3 -m unittest discover -s mcp/video_qa -p 'test*.py'` 通过。
+7. `bash scripts/beta-fallback-fixture.sh` 生成完整 fallback diagnostics；`bash scripts/beta-readiness-check.sh` 在无真实 AIGC provider 环境允许返回 `CONDITIONAL`。
+8. 邀请真实创作者前，必须在已启动 local agent、HyperFrames、MCP provider 和模型 provider 的环境中运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
+9. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+10. `git tag v0.1.11 <release_commit>` 只在 release 提交后创建。
+
+v0.1.10 对应能力：
+
+- Closed beta runbook 已补齐：支持平台、依赖安装、cloud/local/frontend/HyperFrames 启动、FFmpeg、MCP provider、JiMeng/Dreamina、OpenAI-compatible model provider、环境变量、日志、诊断包、fallback 判断和已知限制。
+- 新增 beta smoke 和 fallback fixture：无真实 AIGC provider 时可验证 2-shot fallback 预览、artifact provenance、shot QA report 和 machine-readable repairPlan。
+- 新增 beta readiness gate：`BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 返回 `GO` 才能邀请真实创作者试用“一句话生成高质量真实 AIGC 视频”；`CONDITIONAL` 只代表 fallback 预览和工程链路可验证。
+- Artifact provenance 增加 `schemaVersion`、`sourceType`、`providerName`、`providerJobId`、`fallbackReason`、`isFallback`、`generatedAt`、`inputPromptHash` 和 `sourceArtifactIds`，前端明确标出 fallback storyboard/preview。
+- Video QA MCP 输出结构化 shot report、决策枚举和 `repairPlan`，可反向指导 AIGC 重生成、带参考重生成、HTML 重渲染、FFmpeg recomposite、prompt 修订或人工审核。
+- Local agent 新增 `beta-diagnostics.zip`，包含脱敏环境、日志、MCP provider 状态、artifact manifest、QA 报告和失败栈索引，默认不打包用户原始素材。
+- Release/production 启动增加安全 fail-fast：拒绝弱密钥、默认数据库/MinIO/admin token、通配 CORS、禁用 sandbox 或启用 sandbox fallback。
+
+发布 v0.1.10 tag 前必须确认：
+
+1. README 只保留 v0.1.10 当前版本摘要，release badge 已更新。
+2. `CHANGELOG.md` 已追加 v0.1.10 历史记录。
+3. `docs/RELEASE_STATUS.md` 已更新当前可用性判断。
+4. `docs/BETA_RUNBOOK.md`、`docs/mcp-providers.md`、`docs/video-frame-qa.md` 和本文已同步 closed beta 状态。
+5. `bash scripts/beta-smoke-check.sh` 通过，允许本地开发环境出现 production env validation skipped warning。
+6. `python3 -m unittest scripts/test_beta_readiness.py` 和 `python3 -m unittest discover -s mcp/video_qa -p 'test*.py'` 通过。
+7. 邀请真实创作者前，必须在已启动 local agent、HyperFrames、MCP provider 和模型 provider 的环境中运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
+8. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+9. `git tag v0.1.10 <release_commit>` 只在 release 提交后创建。
+
+v0.1.9 对应能力：
+
+- 发布链路加固：CI 覆盖 Go test/vet、前端 lint/build、Electron runtime 测试、HyperFrames Render Service build 和生产依赖审计。
 - 生产配置 fail-fast：云端启动校验 `AUTH_TOKEN_SECRET`、数据库和 OpenAI 配置；Docker 镜像不再复制 `.env`。
-- 本地执行和桌面文件访问 fail-closed：sandbox 必需工具在 sandbox 不可用时阻断，Electron 只允许读取用户授权路径。
-- 清理无用代码和依赖：移除未调用 helper、孤立前端工具文件、根目录冗余 `electron-builder` 和渲染服务未使用的直接 `@hyperframes/core` 依赖，补齐 `esbuild`。
-- 已重新生成 macOS arm64 桌面安装包，并生成 smoke 测试视频复核渲染链路和 QA 报告。
+- 本地执行边界 fail-closed：需要 sandbox 的工具在 sandbox 不可用时阻断；Electron 文件读取只允许用户明确授权路径。
+- 清理无用代码和依赖：移除未调用 helper、孤立前端工具文件和冗余 package 依赖，补齐直接使用的 `esbuild`。
 
-### v0.1.8 - 2026-07-04
+发布 v0.1.9 tag 前必须确认：
+
+1. README 已追加 v0.1.9 release note。
+2. GitHub Wiki 首页、英文首页和版本管理页已同步 v0.1.9 状态。
+3. Go、前端、渲染服务、root smoke 和 Electron build 验证通过。
+4. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+5. `git tag v0.1.9 <release_commit>` 只在 release 提交后创建。
+
+v0.1.8 对应能力：
 
 - 本地 `LOCAL_MCP_TOOL_CALL` 对每个 `kind=video` 请求增加 preflight QA，调用 Dreamina/JiMeng 前先检查提示词清晰度和参考素材可用性。
 - 不清晰提示词、泄漏内部生产术语、缺少时间段画面变化、缺少可用参考图的请求会进入 `blocked` 状态，不调用 provider，不消耗视频额度。
-- `generationResults` 和 `assetProvenance` 带回 `preflightQa`，用于解释阻断原因和指导返修。
+- `generationResults` 和 `assetProvenance` 必须带 `preflightQa`，用于解释阻断原因和指导返修。
 
-### v0.1.7 - 2026-07-04
+发布 v0.1.8 tag 前必须确认：
 
-- Dreamina/JiMeng 视频投放 prompt 改为 Vibe Creator 画面叙述，按时间段写具体主体、道具、场景、变化和表达思想。
+1. README 已追加 v0.1.8 release note。
+2. `docs/mcp-providers.md` 和 `docs/cinematic-video-workflow.md` 已说明 AIGC 调用前 QA。
+3. 本地 MCP 执行器测试覆盖不清晰 prompt 被阻断、不可用参考素材被阻断、清晰 prompt 才允许调用 provider。
+4. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+5. `git tag v0.1.8 <release_commit>` 只在 release 提交后创建。
+
+v0.1.7 对应能力：
+
+- Dreamina/JiMeng 视频投放 prompt 改为 Vibe Creator 画面叙述：按时间段写具体主体、道具、场景、变化和表达思想。
 - 外部视频模型 prompt 禁止泄漏 `AIGC_VIDEO`、`b-roll`、`ffmpeg`、`SHOT_VIDEO_CLIP`、`素材意图` 等内部生产标签。
+- 导演字段、口播意图、趣味节拍和 QA 目标必须先转写成具体画面，再进入 `externalGenerationRequests[].prompt`。
 
-### v0.1.6 - 2026-07-04
+发布 v0.1.7 tag 前必须确认：
 
-- MCP AIGC 生成结果输出 `sourceSummary` 和 `assetProvenance`，让用户能看到素材真实来源、失败原因和 fallback 状态。
-- 自动插入的 `mcp_generation_runner` 默认要求至少 1 个 ready 的 AIGC 视频素材，避免把 fallback 误当成即梦成片。
+1. README 已追加 v0.1.7 release note。
+2. `docs/cinematic-video-workflow.md` 和 `docs/mcp-providers.md` 已说明 Dreamina 投放 prompt 契约。
+3. 回归测试覆盖“坏 prompt 不再包含内部工程说明，而是包含时间段画面故事”。
+4. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+5. `git tag v0.1.7 <release_commit>` 只在 release 提交后创建。
 
-### v0.1.5 - 2026-07-04
+v0.1.6 对应能力：
 
-- `cinematic_story` 影视创作模式进入 release：故事大纲、详细剧本、角色/场景/道具档案、参考图、shot 设计、MCP 生成、render、QA 和发布文案全链路可跑通。
+- MCP AIGC 生成结果必须输出 `sourceSummary` 和 `assetProvenance`，让用户能直接看到哪些素材真实来自 provider，哪些请求失败、延迟或需要 fallback。
+- 自动插入的 `mcp_generation_runner` 默认携带 `minReadyVideoGenerations=1`，避免 Dreamina/JiMeng 视频全失败时仍把 HyperFrames/storyboard fallback 误认为即梦成片。
+- 即梦素材本地路径规范为 `TangyingAIOS/cache/mcp/<projectId>/<requestId>/` 和 `TangyingAIOS/artifacts/<projectId>/<requestId>/content`。
+- 版本文档、MCP provider 文档和影视流程文档都要说明 ready / failed / deferred / fallback 的区别。
+
+发布 v0.1.6 tag 前必须确认：
+
+1. README 已追加 v0.1.6 release note。
+2. `docs/mcp-providers.md` 和 `docs/cinematic-video-workflow.md` 已说明素材来源、路径和 fallback 规则。
+3. 本地 MCP 执行器测试覆盖“视频请求全失败时 sourceSummary 明确标记未满足 ready 视频要求”。
+4. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+5. `git tag v0.1.6 <release_commit>` 只在 release 提交后创建。
+
+v0.1.5 对应能力：
+
+- `cinematic_story` 影视创作模式已进入 release：故事大纲、详细剧本、角色/场景/道具档案、参考图、shot 设计、MCP 生成、render、QA 和发布文案全链路可跑通。
+- 口播和影视视频都坚持“脚本先行，素材跟随脚本”的生成顺序，避免直接用单调 HyperFrames 堆页面。
+- CLI/AIGC provider 统一通过 `mcp/` 下的标准 MCP 服务接入；云端只使用通用 `mcp_generation_runner`，本地只使用 `LOCAL_MCP_TOOL_CALL`。
+- JiMeng/Dreamina 图片请求走 `jimeng.generate_image`，视频请求走 `jimeng.generate_video`；图片 `resolution_type` 已按 Dreamina MCP 要求归一为 `2k/4k`。
 - Shot-level QA 增加剧本匹配、导演理由、参考资产覆盖、动作节拍等指标，最终输出 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN`。
+- release 分支验证记录：`vp-b1a3a300`，run `agent_run_5ff5fbfe-7a61-4250-a103-17a5077a3882`，29 个节点全成功，最终视频 1920x1080 / 18 秒，QA `score=100`。
 
-### v0.1.4 - 2026-07-03
+发布 v0.1.5 tag 前必须确认：
 
-- 视频抽帧 QA 拆成标准 Python MCP 服务：`mcp/video_qa/server.py` 暴露 `video_qa.analyze_video`。
-- 本地 `VIDEO_FRAME_QA` 只保留路径校验、`local://` 解析和 MCP 调用，重媒体 QA 算法不再写死在 Go runner 中。
-- 成片 QA 输出稳定升级为 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN`，前端审核面板优先展示 shot 级结论、量化指标和返修建议。
-- 新增 Python MCP server 自测、Go stdio MCP 集成测试和 `VIDEO_FRAME_QA` MCP E2E 测试。
-- 已在 `release` 分支重新跑通 42 秒 16:9 视频宣传片完整链路：脚本、质量门、预览、渲染、Video QA MCP、发布文案全部成功；QA 结果 `score=100`，6 个 shot 全部 `PASS`。
+1. README 已追加 v0.1.5 release note。
+2. `docs/cinematic-video-workflow.md`、`docs/mcp-providers.md`、`docs/video-frame-qa.md` 已同步更新。
+3. `promo/`、`scripts/tmp/`、本地 token、渲染缓存没有进入 staged changes。
+4. `git tag v0.1.5 <release_commit>` 只在 release 提交后创建。
 
-### v0.1.3 - 2026-07-03
-
-- 自动化视频流水线新增 shot 级成片视觉 QA。
-- `VIDEO_FRAME_QA` 在最终渲染后输出抽帧图片、contact sheet、JSON 报告、`shotSummaries` 和 `repairPlan`。
-- 每个 shot 都有 `metricSummary`、`score`、`passed`、`needsRegeneration`、`conclusion` 和 `recommendations`。
-- QA 结论统一为 `approve`、`manual_review` 或 `regenerate_shots`，便于后续自动返修和人工复看。
-- 已通过系统完整生成 30 秒 16:9 “视频 Agent”宣传视频，QA 得分 100，`repairPlan.nextAction=approve`。
-
-### v0.1.2 - 2026-07-03
+v0.1.4 对应能力：
 
 - 动态视频计划在 render 后自动插入 `visual_qa`。
-- 本地 `VIDEO_FRAME_QA` 输出 JSON 报告、抽帧图片和 contact sheet。
+- 本地 `VIDEO_FRAME_QA` 通过标准 stdio MCP 调用 `mcp/video_qa/server.py`，Go runner 只做路径解析和 MCP 桥接。
+- Python MCP 工具 `video_qa.analyze_video` 输出 JSON 报告、抽帧图片、contact sheet、shot 级质量摘要和返修计划。
+- 每个 shot 都输出 `metricSummary`、`score`、`passed`、`needsRegeneration`、`conclusion` 和 `recommendations`。
+- 顶层 `repairPlan` 输出 `approve`、`manual_review` 或 `regenerate_shots`，并列出需要返修的 shot。
 - QA 审核门阻断 publish，人工确认后才继续发布文案。
 - 本地 artifact 的 `localPath` 可被下游本地工具解析为真实视频路径。
-
-### v0.1.1 - 2026-07-03
-
-- 跑通影视化 / AIGC shot 视频从页面启动、审核门确认、JiMeng MCP 提交、素材下载、本地渲染到最终 artifact 的完整闭环。
-- JiMeng MCP 真实生成 16:9 AIGC 视频素材，最终宣传片可混合 MCP 素材、系统页面演示、字幕和音频。
-- 修复成功任务被旧失败状态覆盖、本地 runner 被 stale job 阻塞、最终 artifact 反复回退和产物页“待回填素材”误提示问题。
-- README 已更新到 `v0.1.1`，并补充 `develop_go` / `release` / tag 的发布规则。
-- 统一 CLI 能力走标准 MCP provider 接入，并为 JiMeng / Dreamina CLI 保留本地凭据和本地调用边界。
-
-### v0.1.0 - 2026-07-03
-
-- 标准 MCP provider 架构成为 CLI 扩展统一入口。
-- JiMeng / Dreamina CLI 迁移到 `mcp/jimeng/server.py`。
-- 删除 Go 版即梦直连 MCP server。
-- README 已展示 release 更新内容。
-- Wiki 已补充版本管理与发布规范。
-
-## 验证要求
-
-合入 release 前至少运行：
-
-```bash
-(cd cloud-backend && go test ./...)
-(cd local-backend && go test ./...)
-(cd frontend && npm run build && npm run test:director)
-python3 -m py_compile mcp/jimeng/server.py
-python3 mcp/video_qa/test_server.py
-python3 -m py_compile mcp/video_qa/server.py
-python3 -m unittest scripts/test_beta_readiness.py
-bash scripts/beta-smoke-check.sh
-BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh
-```
-
-若某项验证因环境原因无法执行，必须在 release 说明或 PR 说明中写明原因和风险。
+- `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN` 作为稳定 artifact 输出，前端审核面板优先展示 shot 级结论。

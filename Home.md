@@ -6,9 +6,9 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.10，定位为初版受控内测上线基线。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
+当前 release 版本为 v0.1.11，定位为 closed beta shot 生产流水线加固版。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
-v0.1.10 已完成 closed beta smoke、Go test、前端 lint/build、HyperFrames Render Service build、Video QA MCP unittest、readiness evaluator unittest、fallback fixture 和本地服务 readiness 验证。当前可用于技术型用户安装、诊断、反馈和小范围创作者试用；真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
+v0.1.11 已补齐 semantic shot split、3-15 秒 shot duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics。当前可用于技术型用户安装、诊断、反馈和 fallback-preview 工程内测；真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -196,10 +196,10 @@ sequenceDiagram
 
 ## 当前 release 状态
 
-v0.1.10 当前摘要：
+v0.1.11 当前摘要：
 
-- Release 分支已作为初版受控内测上线基线发布。
-- Closed beta 工程链路已具备 smoke、fallback fixture、diagnostics、provenance、shot QA repairPlan 和 readiness gate。
+- Release 分支已作为 closed beta shot pipeline hardening 基线发布。
+- Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
 - 真实创作者内测必须先运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
 - `CONDITIONAL` 只代表 fallback 预览和工程链路可验证，不代表真实 AIGC 高质量成片已就绪。
 - 完整版本历史不再维护在 Wiki 首页，统一查看仓库 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。

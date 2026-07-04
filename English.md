@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.10, the initial closed beta launch baseline. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+The current release is v0.1.11, the closed beta shot production pipeline hardening baseline. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -194,10 +194,10 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.10 summary:
+v0.1.11 summary:
 
-- The release branch is now the initial controlled closed beta launch baseline.
-- The closed beta engineering loop now has smoke checks, a fallback fixture, diagnostics, provenance, shot QA repair plans, and a readiness gate.
+- The release branch is now the closed beta shot pipeline hardening baseline.
+- The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
 - Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.
 - `CONDITIONAL` means the fallback preview and engineering loop are verifiable; it does not mean real AIGC quality is ready.
 - Historical release notes are no longer maintained on the Wiki home page. Use the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
