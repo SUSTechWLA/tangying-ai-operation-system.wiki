@@ -125,6 +125,8 @@ go test ./internal/core/worker/tool/builtin
 
 ## 继续阅读
 
+- [Closed Beta Runbook](Closed-Beta-Runbook)
+- [MCP Provider Integration](MCP-Provider-Integration)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [Frontend Desktop](Frontend-Desktop)

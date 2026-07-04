@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.9. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. On top of the v0.1.8 AIGC video preflight QA, this release hardens the build, production configuration, local runner boundary, and Electron file access model: cloud production config now fails fast when required secrets are missing, Docker images no longer embed `.env`, sandbox-required tools fail closed when sandboxing is unavailable, and Electron only reads user-granted paths. The video workflow still uses standard MCP providers, local JiMeng/Dreamina execution, Video QA MCP sampling, and human review gates.
+The current release is v0.1.10, a closed-beta hardening release. It adds a beta runbook, smoke checks, a no-provider fallback fixture, diagnostics export, artifact provenance, shot-level QA repair plans, production fail-fast checks, and a readiness gate. Treat the environment as ready for "one sentence creates high-quality real AIGC video" trials only when `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` returns `GO`; `CONDITIONAL` means the fallback preview and engineering loop are verifiable, but real AIGC readiness is incomplete.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -194,27 +194,16 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.9 focuses on:
+v0.1.10 focuses on:
 
-- AIGC video preflight QA that blocks unclear prompts, internal production terms, and unusable reference assets before calling JiMeng/Dreamina
-- hardened release validation across Go, frontend, Electron runtime, HyperFrames Render Service, and production dependency audits
-- production config checks for required secrets and provider settings; Docker images no longer copy `.env`
-- local execution fail-closed behavior for sandbox-required tools and explicit Electron file grants
-- dead-code and dependency cleanup, including removal of unused helpers and redundant package dependencies
-- guided image-text / talking-head video workflows
-- cinematic AIGC shot-video workflows
-- cloud preflight checks for selected video profiles
-- local runner capability registration
-- standard MCP provider settings, status checks, login guidance, and local calls
-- JiMeng / Dreamina CLI migrated to `mcp/jimeng/server.py`
-- Video QA migrated to `mcp/video_qa/server.py`; the Go `VIDEO_FRAME_QA` executor now validates paths and delegates through MCP
-- real JiMeng MCP 16:9 AIGC video submission and download, with final videos able to include MCP-generated clips, product page demonstrations, captions, and audio
-- HyperFrames preview and render handoff
-- rendered-video `VIDEO_FRAME_QA`, contact sheets, `SHOT_QA_REPORT`, `SHOT_REPAIR_PLAN`, and shot-level repair guidance
-- project artifacts, review gates, and final export
-- external generation package copying, reference copying, and upload registration
-- regenerated macOS arm64 desktop installer and smoke test video for release validation
-- fixes for successful run recovery, stale local runner jobs, final artifact synchronization, and misleading pending-material banners after MCP-generated clips are available
+- a Closed Beta Runbook covering cloud backend, local agent, frontend/Electron, HyperFrames Render Service, FFmpeg, MCP providers, JiMeng/Dreamina, OpenAI-compatible model providers, logs, and diagnostics
+- `scripts/beta-smoke-check.sh` for Go, Node, Python, FFmpeg, cloud/local tests, frontend lint/build, HyperFrames build, Video QA, and fallback fixture validation without real AIGC provider accounts
+- `scripts/beta-fallback-fixture.sh`, which creates a 2-shot fallback preview with artifact provenance, shot QA reports, and a machine-readable repair plan
+- `scripts/beta-readiness-check.sh`, which reports `GO / CONDITIONAL / BLOCKED`; real creator trials require `BETA_READINESS_REQUIRE_AIGC=1` and a `GO` result
+- unified artifact provenance fields for real AIGC, HyperFrames, FFmpeg composites, uploaded assets, fallback storyboards, and fallback previews
+- structured Video QA MCP shot reports with decisions and `repairPlan` actions for AIGC regeneration, reference-based regeneration, HTML rerendering, FFmpeg recomposite, prompt revision, or human review
+- local `beta-diagnostics.zip` export with redacted environment data, logs, MCP provider status, artifact manifest, QA reports, and failure stack indexes; raw user media is excluded by default
+- release/production fail-fast checks for weak auth secrets, default database/MinIO/admin credentials, wildcard CORS, disabled sandbox, or sandbox fallback
 
 Expected beta users:
 
@@ -246,10 +235,12 @@ The detailed developer reference is currently maintained in Chinese with exact E
 
 Module pages:
 
+- [Closed Beta Runbook](Closed-Beta-Runbook)
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [MCP Provider Integration](MCP-Provider-Integration)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
 

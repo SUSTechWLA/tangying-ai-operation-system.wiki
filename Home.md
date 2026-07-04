@@ -6,9 +6,9 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.9，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码在 v0.1.8 的 AIGC 视频 preflight QA 基础上，补齐了发布构建、安全配置和本地文件访问边界：云端生产配置会 fail-fast，Docker 镜像不再内置 `.env`，需要 sandbox 的本地工具在 sandbox 不可用时会阻断，Electron 只读取用户明确授权的路径。视频创作链路仍保持标准 MCP provider、JiMeng/Dreamina 本地调用、Video QA MCP 抽帧检查和人工审核门的工作流。
+当前 release 版本为 v0.1.10，定位为 closed beta 前的工程加固版本。它补齐了内测 runbook、beta smoke、自检 fixture、诊断包、artifact provenance、shot 级 QA repairPlan、production fail-fast 和 readiness gate：只有 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 返回 `GO` 时，才可以把当前环境描述为“一句话生成高质量真实 AIGC 视频”的受控内测版本；`CONDITIONAL` 只代表 fallback 预览和工程链路可验证。
 
-v0.1.9 已完成 Go test/vet、前端 lint/build、Electron runtime 测试、HyperFrames Render Service build、生产依赖审计、root smoke 和 macOS arm64 Electron 打包验证；发布包为 `躺营AI自媒体运营助手-0.1.9-arm64.dmg`，并保留 smoke 测试视频用于复核渲染链路和 QA 报告。
+v0.1.10 已完成 closed beta smoke、Go test、前端 lint/build、HyperFrames Render Service build、Video QA MCP unittest、readiness evaluator unittest 和 fallback fixture 验证。真实创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -196,27 +196,16 @@ sequenceDiagram
 
 ## 当前 release 状态
 
-v0.1.9 重点：
+v0.1.10 重点：
 
-- AIGC 视频 preflight QA：不清晰 prompt、内部工程术语泄漏、不可用参考素材会在调用 JiMeng/Dreamina 前阻断，避免消耗额度。
-- 发布链路加固：CI 覆盖 Go、前端、Electron runtime、HyperFrames Render Service 和生产依赖审计。
-- 生产配置加固：云端启动校验关键密钥和 provider 配置，Docker 镜像不再复制 `.env`。
-- 本地执行边界加固：sandbox 必需工具 fail-closed，Electron 文件读取只允许用户明确授权路径。
-- 依赖和死代码清理：删除无引用 helper、孤立前端工具文件和冗余 package 依赖，补齐直接使用的 `esbuild`。
-- 图文 / 口播类视频工作流
-- 影视化 AIGC shot 视频工作流
-- 视频 profile 云端预检
-- local runner 能力注册
-- 标准 MCP provider 配置、状态检测、登录引导和本地调用
-- JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`
-- Video QA 已迁移到 `mcp/video_qa/server.py`，Go `VIDEO_FRAME_QA` executor 只做路径校验和 MCP 桥接
-- JiMeng MCP 真实提交并下载 16:9 AIGC 视频素材，最终成片可包含 MCP 生成素材、系统页面演示、字幕和音频轨
-- HyperFrames 预览和渲染交付
-- 成片 `VIDEO_FRAME_QA` 抽帧检查、contact sheet、`SHOT_QA_REPORT`、`SHOT_REPAIR_PLAN` 和 shot 级量化返修建议
-- 已重新生成 macOS arm64 桌面安装包，并生成 smoke 测试视频复核渲染与 QA 链路
-- 项目产物、审核门和最终导出
-- 外部生成包复制、参考图信息复制与上传登记
-- 修复成功 run 状态恢复、本地 runner stale job 阻塞、最终 artifact 同步和“待回填素材”误提示问题
+- Closed Beta Runbook 覆盖 cloud backend、local agent、frontend/Electron、HyperFrames Render Service、FFmpeg、MCP provider、JiMeng/Dreamina、OpenAI-compatible model provider、日志和诊断包。
+- `scripts/beta-smoke-check.sh` 可在无真实 AIGC provider 时验证 Go、Node、Python、FFmpeg、cloud/local tests、frontend lint/build、HyperFrames build、Video QA 和 fallback fixture。
+- `scripts/beta-fallback-fixture.sh` 生成 2-shot fallback 预览，输出 artifact manifest、shot QA report 和 machine-readable repairPlan。
+- `scripts/beta-readiness-check.sh` 输出 `GO / CONDITIONAL / BLOCKED`，真实创作者内测必须使用 `BETA_READINESS_REQUIRE_AIGC=1` 并得到 `GO`。
+- Artifact provenance 统一标记 `sourceType`、`providerName`、`providerJobId`、`fallbackReason`、`isFallback`、`generatedAt`、`inputPromptHash` 和 `sourceArtifactIds`，前端明确区分真实 AIGC 与 fallback storyboard/preview。
+- Video QA MCP 每个 shot 输出结构化 QA report、决策枚举和 `repairPlan`，可指导 AIGC 重生成、带参考重生成、HTML 重渲染、FFmpeg recomposite、prompt 修订或人工审核。
+- Local agent 可导出 `beta-diagnostics.zip`，包含脱敏环境、日志、MCP provider 状态、artifact manifest、QA 报告和失败栈索引，默认不打包用户原始素材。
+- release/production 模式拒绝弱 auth secret、默认数据库/MinIO/admin token、通配 CORS、禁用 sandbox 或启用 sandbox fallback。
 
 适合的内测用户：
 
@@ -248,10 +237,12 @@ hyperframes-render-service/     可选本地渲染支持
 
 | 模块 | 说明 |
 | --- | --- |
+| [Closed Beta Runbook](Closed-Beta-Runbook) | 受控内测启动、自检、诊断包、readiness gate 和 fallback/真实 AIGC 判断。 |
 | [Frontend Desktop](Frontend-Desktop) | React + Electron 导演台、审核、产物、即梦设置和前端 API client。 |
 | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) | 云端 API、Agent Runtime、PlanCompiler、审核门和 local runner 调度。 |
 | [Local Backend Runner MCP](Local-Backend-Runner-MCP) | 本地 agent、runner loop、本地工具、artifact 文件和 MCP provider。 |
 | [Video Creation Workflows](Video-Creation-Workflows) | 口播/知识类与影视/AIGC shot 两条视频创作链路。 |
+| [MCP Provider Integration](MCP-Provider-Integration) | 标准 MCP provider 配置、preflight、AIGC 生成结果和 provenance 规则。 |
 | [JiMeng MCP Integration](JiMeng-MCP-Integration) | `mcp/jimeng/server.py`、Dreamina CLI adapter、标准 MCP provider 调用链。 |
 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) | VideoProject、Artifact、Review、Trace 和外部生成结果状态流。 |
 | [版本管理与发布规范](Version-Management) | develop_go / release / tag / README 更新规则。 |

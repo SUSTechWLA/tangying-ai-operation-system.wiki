@@ -27,7 +27,7 @@
 
 每次合入 `release`，README 必须包含：
 
-- 当前版本号，例如 `v0.1.9`。
+- 当前版本号，例如 `v0.1.10`。
 - 具体日期。
 - 用户能感知的能力变化。
 - 开发者需要知道的架构变化。
@@ -49,9 +49,9 @@ README 面向首次访问仓库的人，写法要聚焦“这个版本能做什�
 ```bash
 git checkout release
 git pull --ff-only
-git tag -a v0.1.9 -m "release: v0.1.9"
+git tag -a v0.1.10 -m "release: v0.1.10"
 git push origin release
-git push origin v0.1.9
+git push origin v0.1.10
 ```
 
 如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
@@ -68,6 +68,15 @@ git push origin v0.1.9
 当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，Video QA 已迁移到 `mcp/video_qa/server.py`；云端使用 `mcp_generation_runner` 或稳定本地命令触发，具体 CLI / 媒体能力由本地 Agent 通过标准 MCP provider 或内置 stdio MCP 桥接调用。
 
 ## 当前发布基线
+
+### v0.1.10 - 2026-07-04
+
+- Closed beta runbook 已进入 Wiki：覆盖 cloud backend、local agent、frontend/Electron、HyperFrames Render Service、FFmpeg、MCP provider、JiMeng/Dreamina、OpenAI-compatible model provider、日志、诊断包和 fallback 判断。
+- 新增 beta smoke、fallback fixture 和 readiness gate：无真实 AIGC provider 时可以验证 fallback 预览、artifact provenance、shot QA report 和 repairPlan；真实创作者内测必须运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
+- Artifact provenance 统一增加 `schemaVersion`、`sourceType`、`providerName`、`providerJobId`、`fallbackReason`、`isFallback`、`generatedAt`、`inputPromptHash` 和 `sourceArtifactIds`。
+- Video QA MCP 输出结构化 shot report、决策枚举和机器可读 `repairPlan`，可指导 AIGC 重生成、带参考重生成、HTML 重渲染、FFmpeg recomposite、prompt 修订或人工审核。
+- Local agent 新增 `beta-diagnostics.zip` 导出，包含脱敏环境、日志、MCP provider 状态、artifact manifest、QA 报告和失败栈索引，默认不打包用户原始素材。
+- Release/production 启动增加安全 fail-fast：拒绝弱 auth secret、默认数据库/MinIO/admin token、通配 CORS、禁用 sandbox 或启用 sandbox fallback。
 
 ### v0.1.9 - 2026-07-04
 
@@ -143,13 +152,15 @@ git push origin v0.1.9
 合入 release 前至少运行：
 
 ```bash
-cd local-backend && go test ./...
-cd ../cloud-backend && go test ./...
-cd ../frontend && npm run build && npm run test:director
-cd .. && python3 -m py_compile mcp/jimeng/server.py
-cd local-backend && RUN_PYTHON_MCP_INTEGRATION=1 go test ./internal/localmcp -run TestClientListsToolsFromPythonMCPServer -count=1
-cd .. && python3 mcp/video_qa/test_server.py && python3 -m py_compile mcp/video_qa/server.py
-cd local-backend && RUN_VIDEO_QA_MCP_E2E=1 go test ./internal/localtool -run TestVideoFrameQAExecutorRunsDefaultVideoQAMCPServer -count=1
+(cd cloud-backend && go test ./...)
+(cd local-backend && go test ./...)
+(cd frontend && npm run build && npm run test:director)
+python3 -m py_compile mcp/jimeng/server.py
+python3 mcp/video_qa/test_server.py
+python3 -m py_compile mcp/video_qa/server.py
+python3 -m unittest scripts/test_beta_readiness.py
+bash scripts/beta-smoke-check.sh
+BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh
 ```
 
 若某项验证因环境原因无法执行，必须在 release 说明或 PR 说明中写明原因和风险。

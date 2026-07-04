@@ -11,11 +11,13 @@
 ## Developer Reference
 
 - [开发者快速上手](Developer-Guide)
+- [Closed Beta Runbook](Closed-Beta-Runbook)
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [视频抽帧 QA](Video-Frame-QA)
+- [MCP Provider Integration](MCP-Provider-Integration)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
 - [版本管理与发布规范](Version-Management)
