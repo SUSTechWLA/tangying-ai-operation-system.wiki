@@ -64,3 +64,9 @@ Treat an artifact as fallback when:
 - Video QA is deterministic frame metrics plus shot spec lint. OCR, ASR, PyIQA, and VLM judging are schema-ready but not bundled.
 - Windows packaging is not a primary closed beta path.
 - `CONDITIONAL` readiness is not enough for a high-quality real AIGC promise.
+
+## Release Documentation
+
+- Current setup: [Closed Beta Runbook](Closed-Beta-Runbook)
+- Historical changes: [Changelog](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/develop_go/CHANGELOG.md)
+- Version rules: [Version Management](Version-Management)
