@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.10, a closed-beta hardening release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+The current release is v0.1.10, the initial closed beta launch baseline. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -196,6 +196,7 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 v0.1.10 summary:
 
+- The release branch is now the initial controlled closed beta launch baseline.
 - The closed beta engineering loop now has smoke checks, a fallback fixture, diagnostics, provenance, shot QA repair plans, and a readiness gate.
 - Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.
 - `CONDITIONAL` means the fallback preview and engineering loop are verifiable; it does not mean real AIGC quality is ready.
