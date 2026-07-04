@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.4. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. Local CLI extensions now enter the system through standard MCP providers, and rendered-video QA has been split into an independent Python MCP service: after explicit user opt-in, the orchestration layer can call the user's own Dreamina account for AIGC image/video assets; the cinematic / AIGC shot workflow has been verified from page input, review gates, JiMeng MCP generation, asset download, local rendering, and final artifact delivery; rendered videos are sampled through `video_qa.analyze_video`, scored per shot, and routed to approve, manual review, or shot regeneration.
+The current release is v0.1.9. It is designed for creators, operators, and developers who want a controllable video workflow instead of an opaque black-box generation button. On top of the v0.1.8 AIGC video preflight QA, this release hardens the build, production configuration, local runner boundary, and Electron file access model: cloud production config now fails fast when required secrets are missing, Docker images no longer embed `.env`, sandbox-required tools fail closed when sandboxing is unavailable, and Electron only reads user-granted paths. The video workflow still uses standard MCP providers, local JiMeng/Dreamina execution, Video QA MCP sampling, and human review gates.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -194,8 +194,13 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.4 focuses on:
+v0.1.9 focuses on:
 
+- AIGC video preflight QA that blocks unclear prompts, internal production terms, and unusable reference assets before calling JiMeng/Dreamina
+- hardened release validation across Go, frontend, Electron runtime, HyperFrames Render Service, and production dependency audits
+- production config checks for required secrets and provider settings; Docker images no longer copy `.env`
+- local execution fail-closed behavior for sandbox-required tools and explicit Electron file grants
+- dead-code and dependency cleanup, including removal of unused helpers and redundant package dependencies
 - guided image-text / talking-head video workflows
 - cinematic AIGC shot-video workflows
 - cloud preflight checks for selected video profiles
@@ -208,6 +213,7 @@ v0.1.4 focuses on:
 - rendered-video `VIDEO_FRAME_QA`, contact sheets, `SHOT_QA_REPORT`, `SHOT_REPAIR_PLAN`, and shot-level repair guidance
 - project artifacts, review gates, and final export
 - external generation package copying, reference copying, and upload registration
+- regenerated macOS arm64 desktop installer and smoke test video for release validation
 - fixes for successful run recovery, stale local runner jobs, final artifact synchronization, and misleading pending-material banners after MCP-generated clips are available
 
 Expected beta users:

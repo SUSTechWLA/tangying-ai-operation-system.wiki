@@ -6,9 +6,9 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.4，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码已将本地 CLI 扩展统一收敛到标准 MCP provider，并把自动化视频流水线里的成片 QA 拆成独立 Python MCP 服务：用户显式授权后，系统可以把 AIGC 图片 / 视频素材生成任务交给用户自己的即梦账号执行；系统已跑通影视化 / AIGC shot 视频从页面启动、审核、即梦 MCP 生成、素材下载、本地渲染到最终 artifact 的完整闭环，渲染后还会通过 `video_qa.analyze_video` 抽帧检查文字遮挡、字幕拥挤和画面复杂度，再给出通过、人工复看或指定 shot 返修的结论。
+当前 release 版本为 v0.1.9，适合创作者、内容团队和开发者验证可控的视频生产流程。最新代码在 v0.1.8 的 AIGC 视频 preflight QA 基础上，补齐了发布构建、安全配置和本地文件访问边界：云端生产配置会 fail-fast，Docker 镜像不再内置 `.env`，需要 sandbox 的本地工具在 sandbox 不可用时会阻断，Electron 只读取用户明确授权的路径。视频创作链路仍保持标准 MCP provider、JiMeng/Dreamina 本地调用、Video QA MCP 抽帧检查和人工审核门的工作流。
 
-v0.1.4 已在 `release` 分支重新生成开源上线宣传视频：`vp-2a7f6bbb` / `agent_run_ab917ea8-6afb-4419-822f-4c9f77c2ecad`，最终成片 `42s`、`1920x1080`、`16:9`，Video QA MCP 抽检 11 帧、覆盖 6 个 shot，`score=100`，`repairPlan.nextAction=approve`。
+v0.1.9 已完成 Go test/vet、前端 lint/build、Electron runtime 测试、HyperFrames Render Service build、生产依赖审计、root smoke 和 macOS arm64 Electron 打包验证；发布包为 `躺营AI自媒体运营助手-0.1.9-arm64.dmg`，并保留 smoke 测试视频用于复核渲染链路和 QA 报告。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -196,8 +196,13 @@ sequenceDiagram
 
 ## 当前 release 状态
 
-v0.1.4 重点：
+v0.1.9 重点：
 
+- AIGC 视频 preflight QA：不清晰 prompt、内部工程术语泄漏、不可用参考素材会在调用 JiMeng/Dreamina 前阻断，避免消耗额度。
+- 发布链路加固：CI 覆盖 Go、前端、Electron runtime、HyperFrames Render Service 和生产依赖审计。
+- 生产配置加固：云端启动校验关键密钥和 provider 配置，Docker 镜像不再复制 `.env`。
+- 本地执行边界加固：sandbox 必需工具 fail-closed，Electron 文件读取只允许用户明确授权路径。
+- 依赖和死代码清理：删除无引用 helper、孤立前端工具文件和冗余 package 依赖，补齐直接使用的 `esbuild`。
 - 图文 / 口播类视频工作流
 - 影视化 AIGC shot 视频工作流
 - 视频 profile 云端预检
@@ -208,7 +213,7 @@ v0.1.4 重点：
 - JiMeng MCP 真实提交并下载 16:9 AIGC 视频素材，最终成片可包含 MCP 生成素材、系统页面演示、字幕和音频轨
 - HyperFrames 预览和渲染交付
 - 成片 `VIDEO_FRAME_QA` 抽帧检查、contact sheet、`SHOT_QA_REPORT`、`SHOT_REPAIR_PLAN` 和 shot 级量化返修建议
-- 已在 release 分支重新生成 42 秒 16:9 开源上线宣传视频，6 个 shot 的 QA gate 全部通过
+- 已重新生成 macOS arm64 桌面安装包，并生成 smoke 测试视频复核渲染与 QA 链路
 - 项目产物、审核门和最终导出
 - 外部生成包复制、参考图信息复制与上传登记
 - 修复成功 run 状态恢复、本地 runner stale job 阻塞、最终 artifact 同步和“待回填素材”误提示问题

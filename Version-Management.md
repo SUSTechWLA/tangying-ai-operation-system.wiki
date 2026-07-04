@@ -27,7 +27,7 @@
 
 每次合入 `release`，README 必须包含：
 
-- 当前版本号，例如 `v0.1.4`。
+- 当前版本号，例如 `v0.1.9`。
 - 具体日期。
 - 用户能感知的能力变化。
 - 开发者需要知道的架构变化。
@@ -49,9 +49,9 @@ README 面向首次访问仓库的人，写法要聚焦“这个版本能做什�
 ```bash
 git checkout release
 git pull --ff-only
-git tag -a v0.1.4 -m "release: v0.1.4"
+git tag -a v0.1.9 -m "release: v0.1.9"
 git push origin release
-git push origin v0.1.4
+git push origin v0.1.9
 ```
 
 如果版本号已经发布，不要移动 tag；修复问题应发布下一个 patch 版本。
@@ -68,6 +68,36 @@ git push origin v0.1.4
 当前基线：JiMeng / Dreamina CLI 已迁移到 `mcp/jimeng/server.py`，Video QA 已迁移到 `mcp/video_qa/server.py`；云端使用 `mcp_generation_runner` 或稳定本地命令触发，具体 CLI / 媒体能力由本地 Agent 通过标准 MCP provider 或内置 stdio MCP 桥接调用。
 
 ## 当前发布基线
+
+### v0.1.9 - 2026-07-04
+
+- AIGC 视频生成前 preflight QA 已进入 release：不清晰 prompt、内部工程标签和不可用参考素材会被阻断，不调用 JiMeng/Dreamina。
+- 发布链路加固：CI、Go test/vet、前端 lint/build、Electron runtime 测试、HyperFrames Render Service build、生产依赖审计和 root smoke 均纳入验证。
+- 生产配置 fail-fast：云端启动校验 `AUTH_TOKEN_SECRET`、数据库和 OpenAI 配置；Docker 镜像不再复制 `.env`。
+- 本地执行和桌面文件访问 fail-closed：sandbox 必需工具在 sandbox 不可用时阻断，Electron 只允许读取用户授权路径。
+- 清理无用代码和依赖：移除未调用 helper、孤立前端工具文件、根目录冗余 `electron-builder` 和渲染服务未使用的直接 `@hyperframes/core` 依赖，补齐 `esbuild`。
+- 已重新生成 macOS arm64 桌面安装包，并生成 smoke 测试视频复核渲染链路和 QA 报告。
+
+### v0.1.8 - 2026-07-04
+
+- 本地 `LOCAL_MCP_TOOL_CALL` 对每个 `kind=video` 请求增加 preflight QA，调用 Dreamina/JiMeng 前先检查提示词清晰度和参考素材可用性。
+- 不清晰提示词、泄漏内部生产术语、缺少时间段画面变化、缺少可用参考图的请求会进入 `blocked` 状态，不调用 provider，不消耗视频额度。
+- `generationResults` 和 `assetProvenance` 带回 `preflightQa`，用于解释阻断原因和指导返修。
+
+### v0.1.7 - 2026-07-04
+
+- Dreamina/JiMeng 视频投放 prompt 改为 Vibe Creator 画面叙述，按时间段写具体主体、道具、场景、变化和表达思想。
+- 外部视频模型 prompt 禁止泄漏 `AIGC_VIDEO`、`b-roll`、`ffmpeg`、`SHOT_VIDEO_CLIP`、`素材意图` 等内部生产标签。
+
+### v0.1.6 - 2026-07-04
+
+- MCP AIGC 生成结果输出 `sourceSummary` 和 `assetProvenance`，让用户能看到素材真实来源、失败原因和 fallback 状态。
+- 自动插入的 `mcp_generation_runner` 默认要求至少 1 个 ready 的 AIGC 视频素材，避免把 fallback 误当成即梦成片。
+
+### v0.1.5 - 2026-07-04
+
+- `cinematic_story` 影视创作模式进入 release：故事大纲、详细剧本、角色/场景/道具档案、参考图、shot 设计、MCP 生成、render、QA 和发布文案全链路可跑通。
+- Shot-level QA 增加剧本匹配、导演理由、参考资产覆盖、动作节拍等指标，最终输出 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN`。
 
 ### v0.1.4 - 2026-07-03
 
