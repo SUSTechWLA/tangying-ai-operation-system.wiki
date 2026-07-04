@@ -6,7 +6,7 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.10, a closed-beta hardening release. It adds a beta runbook, smoke checks, a no-provider fallback fixture, diagnostics export, artifact provenance, shot-level QA repair plans, production fail-fast checks, and a readiness gate. Treat the environment as ready for "one sentence creates high-quality real AIGC video" trials only when `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` returns `GO`; `CONDITIONAL` means the fallback preview and engineering loop are verifiable, but real AIGC readiness is incomplete.
+The current release is v0.1.10, a closed-beta hardening release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -194,16 +194,12 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.10 focuses on:
+v0.1.10 summary:
 
-- a Closed Beta Runbook covering cloud backend, local agent, frontend/Electron, HyperFrames Render Service, FFmpeg, MCP providers, JiMeng/Dreamina, OpenAI-compatible model providers, logs, and diagnostics
-- `scripts/beta-smoke-check.sh` for Go, Node, Python, FFmpeg, cloud/local tests, frontend lint/build, HyperFrames build, Video QA, and fallback fixture validation without real AIGC provider accounts
-- `scripts/beta-fallback-fixture.sh`, which creates a 2-shot fallback preview with artifact provenance, shot QA reports, and a machine-readable repair plan
-- `scripts/beta-readiness-check.sh`, which reports `GO / CONDITIONAL / BLOCKED`; real creator trials require `BETA_READINESS_REQUIRE_AIGC=1` and a `GO` result
-- unified artifact provenance fields for real AIGC, HyperFrames, FFmpeg composites, uploaded assets, fallback storyboards, and fallback previews
-- structured Video QA MCP shot reports with decisions and `repairPlan` actions for AIGC regeneration, reference-based regeneration, HTML rerendering, FFmpeg recomposite, prompt revision, or human review
-- local `beta-diagnostics.zip` export with redacted environment data, logs, MCP provider status, artifact manifest, QA reports, and failure stack indexes; raw user media is excluded by default
-- release/production fail-fast checks for weak auth secrets, default database/MinIO/admin credentials, wildcard CORS, disabled sandbox, or sandbox fallback
+- The closed beta engineering loop now has smoke checks, a fallback fixture, diagnostics, provenance, shot QA repair plans, and a readiness gate.
+- Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.
+- `CONDITIONAL` means the fallback preview and engineering loop are verifiable; it does not mean real AIGC quality is ready.
+- Historical release notes are no longer maintained on the Wiki home page. Use the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
 Expected beta users:
 
@@ -235,6 +231,7 @@ The detailed developer reference is currently maintained in Chinese with exact E
 
 Module pages:
 
+- [Release Status](Release-Status)
 - [Closed Beta Runbook](Closed-Beta-Runbook)
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)

@@ -11,6 +11,7 @@
 ## Developer Reference
 
 - [开发者快速上手](Developer-Guide)
+- [Release Status](Release-Status)
 - [Closed Beta Runbook](Closed-Beta-Runbook)
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)

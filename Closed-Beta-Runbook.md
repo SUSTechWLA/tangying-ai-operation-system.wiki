@@ -2,6 +2,8 @@
 
 This runbook is for controlled technical beta users. It is not a public SaaS deployment guide.
 
+Current beta readiness and launch criteria are tracked in [Release Status](Release-Status). Historical release notes live in the repository [Changelog](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+
 ## Supported Platforms
 
 - macOS 14+ on Apple Silicon is the primary closed beta target.

@@ -6,7 +6,7 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.10，定位为 closed beta 前的工程加固版本。它补齐了内测 runbook、beta smoke、自检 fixture、诊断包、artifact provenance、shot 级 QA repairPlan、production fail-fast 和 readiness gate：只有 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 返回 `GO` 时，才可以把当前环境描述为“一句话生成高质量真实 AIGC 视频”的受控内测版本；`CONDITIONAL` 只代表 fallback 预览和工程链路可验证。
+当前 release 版本为 v0.1.10，定位为 closed beta 前的工程加固版本。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
 v0.1.10 已完成 closed beta smoke、Go test、前端 lint/build、HyperFrames Render Service build、Video QA MCP unittest、readiness evaluator unittest 和 fallback fixture 验证。真实创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
@@ -196,16 +196,12 @@ sequenceDiagram
 
 ## 当前 release 状态
 
-v0.1.10 重点：
+v0.1.10 当前摘要：
 
-- Closed Beta Runbook 覆盖 cloud backend、local agent、frontend/Electron、HyperFrames Render Service、FFmpeg、MCP provider、JiMeng/Dreamina、OpenAI-compatible model provider、日志和诊断包。
-- `scripts/beta-smoke-check.sh` 可在无真实 AIGC provider 时验证 Go、Node、Python、FFmpeg、cloud/local tests、frontend lint/build、HyperFrames build、Video QA 和 fallback fixture。
-- `scripts/beta-fallback-fixture.sh` 生成 2-shot fallback 预览，输出 artifact manifest、shot QA report 和 machine-readable repairPlan。
-- `scripts/beta-readiness-check.sh` 输出 `GO / CONDITIONAL / BLOCKED`，真实创作者内测必须使用 `BETA_READINESS_REQUIRE_AIGC=1` 并得到 `GO`。
-- Artifact provenance 统一标记 `sourceType`、`providerName`、`providerJobId`、`fallbackReason`、`isFallback`、`generatedAt`、`inputPromptHash` 和 `sourceArtifactIds`，前端明确区分真实 AIGC 与 fallback storyboard/preview。
-- Video QA MCP 每个 shot 输出结构化 QA report、决策枚举和 `repairPlan`，可指导 AIGC 重生成、带参考重生成、HTML 重渲染、FFmpeg recomposite、prompt 修订或人工审核。
-- Local agent 可导出 `beta-diagnostics.zip`，包含脱敏环境、日志、MCP provider 状态、artifact manifest、QA 报告和失败栈索引，默认不打包用户原始素材。
-- release/production 模式拒绝弱 auth secret、默认数据库/MinIO/admin token、通配 CORS、禁用 sandbox 或启用 sandbox fallback。
+- Closed beta 工程链路已具备 smoke、fallback fixture、diagnostics、provenance、shot QA repairPlan 和 readiness gate。
+- 真实创作者内测必须先运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
+- `CONDITIONAL` 只代表 fallback 预览和工程链路可验证，不代表真实 AIGC 高质量成片已就绪。
+- 完整版本历史不再维护在 Wiki 首页，统一查看仓库 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
 适合的内测用户：
 
@@ -237,6 +233,7 @@ hyperframes-render-service/     可选本地渲染支持
 
 | 模块 | 说明 |
 | --- | --- |
+| [Release Status](Release-Status) | 当前版本是否可内测、readiness gate、真实 AIGC 与 fallback 判断。 |
 | [Closed Beta Runbook](Closed-Beta-Runbook) | 受控内测启动、自检、诊断包、readiness gate 和 fallback/真实 AIGC 判断。 |
 | [Frontend Desktop](Frontend-Desktop) | React + Electron 导演台、审核、产物、即梦设置和前端 API client。 |
 | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) | 云端 API、Agent Runtime、PlanCompiler、审核门和 local runner 调度。 |
