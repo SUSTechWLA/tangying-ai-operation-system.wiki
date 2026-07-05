@@ -6,7 +6,9 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.11, the closed beta shot production pipeline hardening baseline. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+The current release is v0.1.12, a closed-beta desktop local runner hotfix and shot pipeline hardening release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+
+v0.1.12 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also fixes the installed desktop app's local runner restart path after login, so the bundled local agent can hand off from unauthenticated health mode to the user-session runner without leaving port `18080` occupied.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -194,10 +196,11 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.11 summary:
+v0.1.12 summary:
 
-- The release branch is now the closed beta shot pipeline hardening baseline.
+- The release branch is now the closed beta shot pipeline hardening and desktop local runner hotfix baseline.
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
+- The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.
 - `CONDITIONAL` means the fallback preview and engineering loop are verifiable; it does not mean real AIGC quality is ready.
 - Historical release notes are no longer maintained on the Wiki home page. Use the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
