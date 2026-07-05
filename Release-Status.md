@@ -8,7 +8,7 @@ Status: **initial closed beta launch-ready for controlled technical users; real 
 
 The `release` branch is the initial closed beta launch baseline for controlled technical users. The system can run the fallback smoke path without real AIGC provider accounts, and it can produce local preview artifacts, semantic shot split metadata, structured shot QA reports, machine-readable repair plans, accepted-shot assembly plans, provenance labels, and diagnostics packages.
 
-`v0.1.13` keeps the packaged desktop local runner restart fix and consolidates JiMeng CLI/MCP setup into Settings, alongside text-to-image and text-to-video provider configuration. Project pages now keep JiMeng guidance minimal and link to Settings instead of owning setup actions.
+`v0.1.13` keeps the packaged desktop local runner restart fix and consolidates JiMeng CLI/MCP setup into Settings, alongside text-to-image and text-to-video provider configuration. Project pages now keep JiMeng guidance minimal, run startup checks automatically, show only unresolved or warning items, and link to Settings instead of exposing setup/tool commands.
 
 The release branch also includes the shot workspace refresh: each shot opens as a linear 1-6 creator review flow and automatically switches between voice / knowledge video and cinematic / AIGC shot video. Users see readable scripts, reference images, AIGC layer prompts, HyperFrames layer prompts, subtitle timelines, upload slots, and playable final media instead of raw `local://` paths or success-only artifact registration messages.
 
