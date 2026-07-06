@@ -8,7 +8,7 @@ Tangying AI Operation System is an AI creation operating system for video creato
 
 The current release is v0.1.13, a closed-beta JiMeng CLI settings consolidation, desktop local runner hotfix, and shot pipeline hardening release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
-v0.1.13 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also keeps the v0.1.12 local runner restart fix, and moves JiMeng CLI / MCP login setup into Settings alongside text-to-image and text-to-video provider configuration.
+v0.1.13 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also keeps the v0.1.12 local runner restart fix, moves JiMeng CLI / MCP login setup into Settings alongside text-to-image and text-to-video provider configuration, and adds layered shot material packages: AIGC creates text-free backgrounds or partial motion, HyperFrames renders exact Chinese text and keyframes, and FFmpeg fuses the complete shot.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -59,6 +59,7 @@ For story-driven or shot-based AIGC production:
 - character, scene, and prop planning
 - shot breakdown and time-window planning
 - keyframe prompts and video prompts
+- layered `aigcPlan`, `hyperframesPlan`, and `ffmpegFusionPlan` material packages
 - reference asset packages
 - external image/video generation request handoff
 - uploaded shot results linked back into the project
@@ -196,10 +197,11 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.12 summary:
+v0.1.13 summary:
 
 - The release branch is now the closed beta shot pipeline hardening, desktop local runner hotfix, and JiMeng CLI settings consolidation baseline.
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
+- Shot asset pages now show AIGC video layer, HyperFrames text/graphics layer, and FFmpeg fusion plan with editable prompts, reference dependencies, upload slots, and approval locks.
 - The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - JiMeng CLI / MCP login setup now lives in Settings with text-to-image and text-to-video provider configuration; project pages only explain and link to Settings.
 - Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.

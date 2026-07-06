@@ -8,7 +8,7 @@ Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 A
 
 当前 release 版本为 v0.1.13，定位为 closed beta 即梦 CLI 设置归一、桌面端 local runner hotfix 和 shot 生产流水线加固版本。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
-v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics，并保留 v0.1.12 的桌面端 local runner 重启修复。本版把即梦 CLI / MCP 登录配置归入设置页，和文生图片、文生视频 Provider 一起管理；项目页只保留说明和跳转按钮。真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
+v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics，并保留 v0.1.12 的桌面端 local runner 重启修复。本版把即梦 CLI / MCP 登录配置归入设置页，和文生图片、文生视频 Provider 一起管理；项目页只保留说明和跳转按钮。当前 release 分支还补齐了 shot 分层素材包：AIGC 生成无文字背景或局部动态，HyperFrames 渲染精确中文文字和关键帧，FFmpeg 融合完整 shot。真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -59,6 +59,7 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - 角色、场景和道具规划
 - shot 拆解和时间窗口规划
 - 关键帧提示词和视频提示词
+- `aigcPlan`、`hyperframesPlan` 和 `ffmpegFusionPlan` 分层素材包
 - 参考资产包
 - 外部图像 / 视频生成请求交付
 - 用户上传的 shot 结果回填到项目
@@ -200,6 +201,7 @@ v0.1.13 当前摘要：
 
 - Release 分支已作为 closed beta shot pipeline hardening、桌面端 local runner hotfix 和即梦 CLI 设置归一基线发布。
 - Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
+- Shot 产物页已按 AIGC 视频层、HyperFrames 文字/图形层、FFmpeg 融合层展示提示词、依赖和上传入口，支持用户编辑提示词和参考图并通过后锁定。
 - 已安装桌面端修复 local runner 登录态切换问题；本地 agent 可以释放 `18080` 并重启为带用户会话的 runner。
 - 即梦 CLI / MCP 登录配置已放到设置页，与文生图片、文生视频 Provider 同类管理；项目页只负责说明和跳转。
 - 真实创作者内测必须先运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
