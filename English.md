@@ -6,9 +6,9 @@
 
 Tangying AI Operation System is an AI creation operating system for video creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery.
 
-The current release is v0.1.13, a closed-beta JiMeng CLI settings consolidation, desktop local runner hotfix, and shot pipeline hardening release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+The current release is v0.1.13, a closed-beta JiMeng CLI settings consolidation, desktop local runner hotfix, shot pipeline hardening, and shot workspace refresh release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
-v0.1.13 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also keeps the v0.1.12 local runner restart fix, moves JiMeng CLI / MCP login setup into Settings alongside text-to-image and text-to-video provider configuration, and adds layered shot material packages: AIGC creates text-free backgrounds or partial motion, HyperFrames renders exact Chinese text and keyframes, and FFmpeg fuses the complete shot.
+v0.1.13 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also keeps the v0.1.12 local runner restart fix, moves JiMeng CLI / MCP login setup into Settings alongside text-to-image and text-to-video provider configuration, and adds layered shot material packages: AIGC creates text-free backgrounds or partial motion, HyperFrames renders exact Chinese text and keyframes, and FFmpeg fuses the complete shot. The shot page now reads as a linear 1-6 creator workflow with image enlargement, large video playback, subtitle timelines, step-local upload/backfill actions, and reduced technical noise. Dreamina/JiMeng video calls route the AIGC layer prompt first instead of HyperFrames text-layer copy.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -31,6 +31,7 @@ Most AI video tools stop at "send a prompt and wait." Tangying AIOS focuses on t
 - **Optional JiMeng MCP automation**: once Dreamina CLI is installed and logged in, users can enable local JiMeng MCP so the orchestration layer can generate AIGC assets through their own Dreamina account.
 - **Shot-level video QA**: rendered videos are sampled through a standard Video QA MCP service, measured, and summarized per shot to catch text overlap, crowded lower-thirds, and visually confusing frames before delivery.
 - **Traceable artifacts**: each output is tied to a project, shot, stage, and review state.
+- **Readable shot workspace**: shot pages show actual images, videos, subtitle timelines, prompts, and upload slots instead of raw `local://` paths or registration-only status messages.
 
 If you are interested in AI-native creator tooling, local-first media workflows, HyperFrames-style video rendering, or human-in-the-loop content automation, this repository is worth following.
 
@@ -60,6 +61,7 @@ For story-driven or shot-based AIGC production:
 - shot breakdown and time-window planning
 - keyframe prompts and video prompts
 - layered `aigcPlan`, `hyperframesPlan`, and `ffmpegFusionPlan` material packages
+- linear shot workspace with image enlargement, large video playback, subtitle timelines, and step-local upload/backfill actions
 - reference asset packages
 - external image/video generation request handoff
 - uploaded shot results linked back into the project
@@ -74,6 +76,7 @@ For users who want Dreamina image/video generation inside an automated workflow 
 - the local agent registers a JiMeng MCP provider backed by `mcp/jimeng/server.py`
 - the UI can request a Dreamina login code and check login completion
 - the orchestration layer dispatches `mcp_generation_runner` jobs through the local runner
+- video generation dispatch uses the AIGC layer prompt (`aigcPrompt`, `aigcVideoPrompt`, or `aigcPlan.prompt`) before falling back to legacy prompt fields
 - MCP tools include `jimeng.generate_image`, `jimeng.generate_video`, `jimeng.query_result`, and `jimeng.list_task`
 - Dreamina OAuth state, credits, task history, and logs stay on the user's machine
 
@@ -202,6 +205,8 @@ v0.1.13 summary:
 - The release branch is now the closed beta shot pipeline hardening, desktop local runner hotfix, and JiMeng CLI settings consolidation baseline.
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
 - Shot asset pages now show AIGC video layer, HyperFrames text/graphics layer, and FFmpeg fusion plan with editable prompts, reference dependencies, upload slots, and approval locks.
+- Shot pages now auto-select the voice/knowledge or cinematic/AIGC flow, then present each shot as a top-to-bottom 1-6 workflow with direct image/video/subtitle previews and reduced storage-status noise.
+- JiMeng/Dreamina video generation now receives the AIGC layer prompt rather than HyperFrames overlay text or full engineering descriptions.
 - The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - JiMeng CLI / MCP login setup now lives in Settings with text-to-image and text-to-video provider configuration; project pages only explain and link to Settings.
 - Real creator trials require `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` and a `GO` result.

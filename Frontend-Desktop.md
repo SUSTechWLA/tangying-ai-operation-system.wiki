@@ -11,6 +11,7 @@
 - 管理本地模型 provider 设置，确保 API Key 只保存在本地。
 - 展示 JiMeng / Dreamina CLI 的一键安装、MCP 注册、登录授权和启用开关。
 - 把外部生成请求包装成可复制生成包，降低用户到第三方模型网站操作的成本。
+- 把 shot 产物从技术 artifact 列表整理成 1-6 步创作工作台，直接展示脚本/口播、参考图、AIGC/HyperFrames 提示词、字幕时间轴、上传回填和完整视频预览。
 
 ## 主要代码路径
 
@@ -91,6 +92,16 @@ sequenceDiagram
 
 这些组件把 Prompt、Negative Prompt、参数、参考图、锁定要求和上传位置组合成用户可复制内容。
 
+## Shot 产物工作台
+
+`DirectorStudioPage.tsx` 中的 shot workspace 负责把 `DirectorShotReviewGroup` 展示为创作者能逐步校对的页面：
+
+- 自动按 `voice_visual` 或 `aigc_shot` profile 展示不同主线。口播类强调口播稿、HyperFrames 时间线和 AIGC 插入素材；影视类强调剧本、跨 shot 一致性、角色/场景/道具参考、故事板和 AIGC 主画面。
+- 步骤按 1-6 线性排列。上传、回填、复制提示词、图片查看、字幕校对和完整 shot 预览都放在相关步骤内。
+- `ShotArtifactPreview` 直接展示图片、视频、字幕和文本内容。图片支持点击放大并生成返工提示词；视频支持内嵌播放和大弹窗播放。
+- 页面隐藏正常成功态的技术噪音，例如 raw `local://` 引用、`已登记`、`预览已就绪` 和正常 `valid` 徽标；失败、缺失、上传中、可复制、可回填等需要用户处理的状态仍会显示。
+- `localArtifactRawUrl` 和 Vite `/api/local` proxy 让浏览器开发环境也能直接预览本地视频，避免 local artifact raw fetch 被跨域或错误 base URL 阻断。
+
 ## 常见改动入口
 
 | 需求 | 修改位置 | 需要同步测试 |
@@ -115,4 +126,3 @@ npm run build
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
-

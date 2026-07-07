@@ -6,9 +6,9 @@
 
 Tangying AI Operation System（躺营 AIOS）是一个面向视频创作者的 AI 创作操作系统。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.13，定位为 closed beta 即梦 CLI 设置归一、桌面端 local runner hotfix 和 shot 生产流水线加固版本。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
+当前 release 版本为 v0.1.13，定位为 closed beta 即梦 CLI 设置归一、桌面端 local runner hotfix、shot 生产流水线加固和 shot 产物工作台刷新版本。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
-v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics，并保留 v0.1.12 的桌面端 local runner 重启修复。本版把即梦 CLI / MCP 登录配置归入设置页，和文生图片、文生视频 Provider 一起管理；项目页只保留说明和跳转按钮。当前 release 分支还补齐了 shot 分层素材包：AIGC 生成无文字背景或局部动态，HyperFrames 渲染精确中文文字和关键帧，FFmpeg 融合完整 shot。真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
+v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics，并保留 v0.1.12 的桌面端 local runner 重启修复。本版把即梦 CLI / MCP 登录配置归入设置页，和文生图片、文生视频 Provider 一起管理；项目页只保留说明和跳转按钮。当前 release 分支还补齐了 shot 分层素材包和创作者产物工作台：AIGC 生成无文字背景或局部动态，HyperFrames 渲染精确中文文字和关键帧，FFmpeg 融合完整 shot；用户端按 1-6 步线性校对剧本/口播、参考图、AIGC 层、HyperFrames 层、字幕时间轴、上传回填和完整视频预览。真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -31,6 +31,7 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - **即梦 MCP 可选自动化**：安装并登录 Dreamina CLI 后，用户可以开启本地 JiMeng MCP，让编排层调用用户自己的即梦能力生成素材。
 - **Shot 级视频 QA**：成片渲染后通过标准 Video QA MCP 自动抽帧，每个 shot 输出量化指标、风险结论和返修建议，降低文字重叠、字幕遮挡和画面混乱风险。
 - **产物可追踪**：每个输出都绑定项目、shot、阶段和审核状态。
+- **产物可感知**：shot 页面直接展示图片、视频、字幕时间轴和提示词，隐藏 raw `local://` 路径、已登记、预览已就绪等非创作信息。
 
 如果你关注 AI 原生创作者工具、本地优先媒体工作流、HyperFrames 视频渲染或人工参与的内容自动化，这个项目值得跟进。
 
@@ -60,6 +61,7 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - shot 拆解和时间窗口规划
 - 关键帧提示词和视频提示词
 - `aigcPlan`、`hyperframesPlan` 和 `ffmpegFusionPlan` 分层素材包
+- 按 1-6 步线性展示的 shot 工作台，支持图片放大、视频放大播放、字幕时间轴和步骤内上传回填
 - 参考资产包
 - 外部图像 / 视频生成请求交付
 - 用户上传的 shot 结果回填到项目
@@ -74,6 +76,7 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - 本地注册 JiMeng MCP provider，默认使用 `mcp/jimeng/server.py` stdio MCP server
 - 支持即梦登录码获取和登录完成检查
 - 编排层通过 `mcp_generation_runner` 下发 providerId / toolName / payload，由本地 Agent 调用标准 MCP provider
+- 视频生成调用优先使用 AIGC 层提示词（`aigcPrompt` / `aigcVideoPrompt` / `aigcPlan.prompt`），不会把 HyperFrames 字幕/文字层提示词误投给 Dreamina/JiMeng 视频模型
 - 已暴露 `jimeng.generate_image`、`jimeng.generate_video`、`jimeng.query_result`、`jimeng.list_task` 等 MCP 工具
 - Dreamina OAuth、积分、任务历史和日志留在用户本机
 
@@ -202,6 +205,8 @@ v0.1.13 当前摘要：
 - Release 分支已作为 closed beta shot pipeline hardening、桌面端 local runner hotfix 和即梦 CLI 设置归一基线发布。
 - Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
 - Shot 产物页已按 AIGC 视频层、HyperFrames 文字/图形层、FFmpeg 融合层展示提示词、依赖和上传入口，支持用户编辑提示词和参考图并通过后锁定。
+- Shot 产物页已刷新为线性 1-6 步创作者工作台，自动区分口播/知识类和影视/AIGC shot 视频，并直接展示可读、可看、可放大的图片/视频/字幕产物。
+- JiMeng/Dreamina 视频调用已对齐 AIGC 层提示词，避免将 HyperFrames 文字层或完整工程说明发送给视频模型。
 - 已安装桌面端修复 local runner 登录态切换问题；本地 agent 可以释放 `18080` 并重启为带用户会话的 runner。
 - 即梦 CLI / MCP 登录配置已放到设置页，与文生图片、文生视频 Provider 同类管理；项目页只负责说明和跳转。
 - 真实创作者内测必须先运行 `BETA_READINESS_REQUIRE_AIGC=1 bash scripts/beta-readiness-check.sh` 并得到 `GO`。
