@@ -37,7 +37,9 @@ flowchart LR
   TimeWindow --> Visual["画面结构 / Prompt"]
   Visual --> Review["人工审核"]
   Review --> HyperFrames["HyperFrames 项目"]
+  Review --> IPAvatar["本地 IP 数字人 A-roll<br/>可选"]
   HyperFrames --> Snapshot["预览快照"]
+  IPAvatar --> Snapshot
   Snapshot --> Render["最终渲染"]
   Render --> VisualQA["VIDEO_FRAME_QA<br/>抽帧与 shot 级 QA"]
   VisualQA --> Package["交付包 / 发布文案"]
@@ -48,6 +50,7 @@ flowchart LR
 - `HYPERFRAMES_PROJECT_GENERATE`
 - `HYPERFRAMES_SNAPSHOT`
 - `HYPERFRAMES_RENDER`
+- `LOCAL_IP_TALKING_AVATAR_RENDER`，用于波波 / 阿斯特等本地 IP 数字人口播 A-roll
 - `VIDEO_FRAME_QA`
 - `FFMPEG_PROBE`
 - `ARTIFACT_PACKAGE`
@@ -56,6 +59,7 @@ flowchart LR
 
 - 口播脚本质量：看 `video_creation_external_tools.go` 中脚本/知识类工具。
 - 画面结构：看 HyperFrames project executor 和前端预览/导出页。
+- IP 角色口播层：看 [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render) 和 `local-backend/internal/localtool/ip_talking_avatar*.go`。
 - 成片质量：看 `VIDEO_FRAME_QA` executor、`visual_qa` 审核门和 [视频抽帧 QA](Video-Frame-QA)。
 - 发布文案：看 `buildPublishCopies` 和 publish copy artifact。
 
@@ -141,6 +145,18 @@ LLM 会在项目开始时判断视频类型，进入 shot 后自动切换展示�
 
 Dreamina/JiMeng 视频调用必须使用 AIGC 层提示词。系统会优先读取 `aigcPrompt`、`aigcVideoPrompt` 或 `aigcPlan.prompt`，只有旧产物缺失这些字段时才回退到 legacy `prompt` / `promptText` / `videoPrompt`。HyperFrames 提示词只用于本地文字、字幕、UI 和关键帧层，不能作为 AIGC 视频模型 prompt。
 
+### 口播视频中的 IP 数字人 A-roll
+
+当用户选择口播 / 知识类视频，并希望用固定 IP 形象替代真人出镜时，编排层可以选择 `local_ip_talking_avatar_render`：
+
+- 输入 `characterId`、口播脚本、口播音频、字幕和背景。
+- 本地生成 `audio_analysis.json`、`lip_sync_timeline.json`、`motion_timeline.json` 和 `avatar_scene.json`。
+- `svg2d` renderer 使用波波 / 阿斯特参考图 cutout，叠加口型、眨眼、呼吸、点头和关键词手势。
+- FFmpeg 合成 `avatar_layer.webm`、字幕、背景和口播音频，输出 `final.mp4`。
+- 该工具不调用 AIGC 视频模型，适合稳定 A-roll；AIGC 层仍可作为背景、b-roll 或情绪素材配合使用。
+
+详细资产协议、输入输出和 Live2D 预留边界见 [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)。
+
 ## Preflight
 
 前端通过 `/api/video/preflight?pipeline=...` 检查：
@@ -193,4 +209,5 @@ go test ./internal/localtool
 - [Frontend Desktop](Frontend-Desktop)
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
+- [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - [视频抽帧 QA](Video-Frame-QA)

@@ -12,6 +12,8 @@ The `release` branch is the initial closed beta launch baseline for controlled t
 
 The release branch also includes the shot workspace refresh: each shot opens as a linear 1-6 creator review flow and automatically switches between voice / knowledge video and cinematic / AIGC shot video. Users see readable scripts, reference images, AIGC layer prompts, HyperFrames layer prompts, subtitle timelines, upload slots, and playable final media instead of raw `local://` paths or success-only artifact registration messages.
 
+The hotfix candidate also adds `LocalIpTalkingAvatarRenderTool`, a deterministic local IP talking-avatar renderer for voice / knowledge video A-roll. It uses existing IP character assets, narration audio, subtitles, and background media to render Bobo / Aster style cartoon talking-avatar videos locally. This is not an AIGC video provider and must not be positioned as text-to-video, image-to-video, realistic human avatar generation, or Dreamina/JiMeng generation.
+
 For creator-facing real AIGC trials, run the readiness gate in the target environment and require `GO` before inviting users.
 
 Do not describe the environment as "one sentence creates high-quality real AIGC video" unless the readiness gate confirms all live dependencies.
@@ -47,6 +49,7 @@ decision: GO
 - Final assembly consumes only accepted candidate artifacts, normalizes clips with FFmpeg, then handles global voiceover, BGM ducking, subtitle timeline, loudness, final transcode, and final QA.
 - Shot material packages expose `aigcPlan`, `hyperframesPlan`, and `ffmpegFusionPlan` so users can generate text-free AIGC backgrounds or partial videos, keep exact Chinese text in HyperFrames, and merge layers with FFmpeg.
 - Shot pages let users inspect actual generated media: reference/storyboard images can be enlarged, video artifacts can be played in a large modal, subtitles are displayed as a readable timeline, and only actionable status messages are shown.
+- `local_ip_talking_avatar_render` is registered when the local runner advertises IP avatar rendering. It must generate timeline files, an avatar layer, `final.mp4`, and `render_report.json`; no AIGC video generation dependency is allowed for this tool.
 - External AIGC video calls use the AIGC layer prompt (`aigcPrompt`, `aigcVideoPrompt`, or `aigcPlan.prompt`) before falling back to legacy prompt fields, so JiMeng/Dreamina is not sent HyperFrames text-layer copy.
 - At least one AIGC video MCP provider is healthy when real creator trials are planned.
 - OpenAI-compatible model provider routes are configured for the selected workflow.
@@ -71,6 +74,7 @@ Treat an artifact as fallback when:
 ## Current Known Limits
 
 - Real AIGC generation depends on local provider login, credits, rate limits, and provider CLI/UI stability.
+- Local IP talking-avatar quality depends on the quality of the provided IP assets and narration audio. The first executable mode is `svg2d`; `live2d` is protocol-reserved until real Cubism assets and a renderer bridge are available.
 - Video QA is deterministic frame metrics plus shot spec lint. OCR, ASR, PyIQA, and VLM judging are schema-ready but not bundled, so subtle story/identity failures may still need human review.
 - The automated repair loop is policy-complete for closed beta, but actual provider-side regeneration quality still depends on JiMeng/Dreamina behavior and reference asset quality.
 - Windows packaging is not a primary closed beta path.
@@ -79,5 +83,6 @@ Treat an artifact as fallback when:
 ## Release Documentation
 
 - Current setup: [Closed Beta Runbook](Closed-Beta-Runbook)
+- Local IP talking avatar tool: [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - Historical changes: [Changelog](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)
 - Version rules: [Version Management](Version-Management)

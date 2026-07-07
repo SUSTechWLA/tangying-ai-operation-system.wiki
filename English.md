@@ -29,6 +29,7 @@ Most AI video tools stop at "send a prompt and wait." Tangying AIOS focuses on t
 - **Cloud + local boundary**: cloud services orchestrate the run; local tools keep files, artifacts, renders, and diagnostics on the user machine.
 - **External model handoff**: users can copy prompts and reference information to third-party model websites, then upload generated results back into the project.
 - **Optional JiMeng MCP automation**: once Dreamina CLI is installed and logged in, users can enable local JiMeng MCP so the orchestration layer can generate AIGC assets through their own Dreamina account.
+- **Local IP talking avatars**: Bobo, Aster, and future brand IP characters can generate deterministic A-roll from local character assets, narration audio, subtitles, and backgrounds without AIGC video generation.
 - **Shot-level video QA**: rendered videos are sampled through a standard Video QA MCP service, measured, and summarized per shot to catch text overlap, crowded lower-thirds, and visually confusing frames before delivery.
 - **Traceable artifacts**: each output is tied to a project, shot, stage, and review state.
 - **Readable shot workspace**: shot pages show actual images, videos, subtitle timelines, prompts, and upload slots instead of raw `local://` paths or registration-only status messages.
@@ -47,10 +48,23 @@ For commentary, educational, or platform-native short videos:
 - Chinese speaking script generation
 - visual beat and card-style composition
 - HyperFrames project generation
+- local IP avatar A-roll with Bobo or Aster for narration-led videos
 - local preview and MP4 rendering
 - publish package with title, description, tags, and delivery assets
 
 Best fit: knowledge videos, opinion videos, creator explainers, platform publishing drafts.
+
+### 1.1 Local IP Talking Avatar A-roll
+
+For creators who do not want to appear on camera but still need a more expressive narration layer:
+
+- use existing multi-view IP references, transparent cutouts, or layered character assets
+- generate a local lip-sync timeline from narration audio
+- add automatic blinking, breathing, sentence-end nods, and keyword gestures
+- output `avatar_layer.webm`, `final.mp4`, `avatar_scene.json`, and `render_report.json`
+- compose cleanly with HyperFrames subtitles, cards, charts, and FFmpeg backgrounds
+
+The current built-in characters are `bobo` and `aster`. Bobo is younger, livelier, and more playful; Aster is calmer, more rigorous, and more logic-driven. See [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render) for the asset protocol and validation commands.
 
 ### 2. Cinematic / AIGC Shot Videos
 
@@ -161,6 +175,7 @@ The goal is not to remove creative decisions from the user. The goal is to make 
 | **Artifact** | A project output such as a script, prompt package, preview image, video clip, render report, or final package. |
 | **External Generation Request** | A copyable prompt/reference package for users who generate images or videos on third-party model websites. |
 | **JiMeng MCP** | A local MCP service wrapping the user's Dreamina CLI so orchestration can request AIGC image/video assets. |
+| **Local IP Talking Avatar** | A deterministic local A-roll renderer that uses existing IP assets, narration audio, subtitles, and backgrounds to create cartoon talking-avatar videos. |
 | **Shot-Level Visual QA** | A rendered-video QA step that aggregates sampled frames by shot and emits `SHOT_QA_REPORT` plus `SHOT_REPAIR_PLAN` for approval, review, or regeneration. |
 | **HyperFrames** | The local composition/render path for structured video scenes and visual packaging. |
 
@@ -206,6 +221,7 @@ v0.1.13 summary:
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
 - Shot asset pages now show AIGC video layer, HyperFrames text/graphics layer, and FFmpeg fusion plan with editable prompts, reference dependencies, upload slots, and approval locks.
 - Shot pages now auto-select the voice/knowledge or cinematic/AIGC flow, then present each shot as a top-to-bottom 1-6 workflow with direct image/video/subtitle previews and reduced storage-status noise.
+- The local IP talking avatar tool is now part of the hotfix candidate: it supports `bobo` / `aster`, audio-driven lip sync, blinking, breathing, nods, gestures, subtitles, and FFmpeg composition for narration A-roll.
 - JiMeng/Dreamina video generation now receives the AIGC layer prompt rather than HyperFrames overlay text or full engineering descriptions.
 - The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - JiMeng CLI / MCP login setup now lives in Settings with text-to-image and text-to-video provider configuration; project pages only explain and link to Settings.
@@ -249,6 +265,7 @@ Module pages:
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - [MCP Provider Integration](MCP-Provider-Integration)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
@@ -280,6 +297,7 @@ Near-term direction:
 - smoother beta onboarding for non-technical creators
 - stronger external generation handoff packages
 - richer shot-level asset previews and validation
+- more natural local IP avatar A-roll and future Live2D integration
 - better material library reuse and film-shot learning
 - batch project workflows for repeatable creator operations
 - publish analytics and feedback loops after export

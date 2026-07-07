@@ -17,6 +17,7 @@
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - [视频抽帧 QA](Video-Frame-QA)
 - [MCP Provider Integration](MCP-Provider-Integration)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
@@ -30,6 +31,7 @@
 - Cloud orchestration
 - Local runner execution
 - JiMeng MCP
+- Local IP talking avatar
 - Shot-level video QA
 - Human review gates
 - External model handoff

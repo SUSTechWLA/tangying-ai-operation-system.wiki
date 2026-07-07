@@ -29,6 +29,7 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - **云端 + 本地边界清晰**：云端负责任务编排，本地保留文件、产物、渲染和诊断能力。
 - **支持外部模型交付**：用户可以复制提示词和参考信息到第三方模型网站，再把生成结果回传到项目。
 - **即梦 MCP 可选自动化**：安装并登录 Dreamina CLI 后，用户可以开启本地 JiMeng MCP，让编排层调用用户自己的即梦能力生成素材。
+- **本地 IP 数字人口播**：波波、阿斯特等品牌 IP 可以通过本地口播音频、字幕、背景和角色资产生成 A-roll，不依赖 AIGC 视频生成。
 - **Shot 级视频 QA**：成片渲染后通过标准 Video QA MCP 自动抽帧，每个 shot 输出量化指标、风险结论和返修建议，降低文字重叠、字幕遮挡和画面混乱风险。
 - **产物可追踪**：每个输出都绑定项目、shot、阶段和审核状态。
 - **产物可感知**：shot 页面直接展示图片、视频、字幕时间轴和提示词，隐藏 raw `local://` 路径、已登记、预览已就绪等非创作信息。
@@ -47,10 +48,23 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 - 中文口播稿生成
 - 视觉节奏和卡片式画面规划
 - HyperFrames 项目生成
+- 本地 IP 数字人 A-roll，可选择波波 / 阿斯特承接口播
 - 本地预览和 MP4 渲染
 - 标题、简介、标签和发布素材打包
 
 适用场景：知识类视频、观点视频、创作者解说、平台发布草稿。
+
+### 1.1 本地 IP 数字人口播
+
+适合不想真人出镜、但又希望口播层更有互动感的创作者：
+
+- 使用已有 IP 多视角图、参考图、透明 cutout 或分层资产
+- 根据口播音频生成本地口型时间轴
+- 自动生成眨眼、呼吸、句尾点头和关键词手势
+- 输出 `avatar_layer.webm`、`final.mp4`、`avatar_scene.json` 和 `render_report.json`
+- 与 HyperFrames 的字幕、卡片、图表和 FFmpeg 合成流程衔接
+
+当前内置 `bobo` 和 `aster` 两个角色。波波偏年轻、生动、活泼；阿斯特偏沉稳、严谨、逻辑性强。详细资产协议和验证命令见 [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)。
 
 ### 2. 影视化 / AIGC Shot 视频
 
@@ -161,6 +175,7 @@ sequenceDiagram
 | **产物** | 脚本、提示词包、预览图、视频片段、渲染报告、交付包等项目输出。 |
 | **外部生成请求** | 给第三方模型网站使用的可复制提示词和参考信息包。 |
 | **JiMeng MCP** | 对接用户本机 Dreamina CLI 的本地 MCP 服务，供编排层生成 AIGC 图片或视频素材。 |
+| **Local IP Talking Avatar** | 使用已有 IP 资产、口播音频、字幕和背景，在本机确定性渲染卡通数字人口播 A-roll。 |
 | **Shot 级视觉 QA** | 对最终视频抽帧并按 shot 聚合指标，输出 `SHOT_QA_REPORT` 和 `SHOT_REPAIR_PLAN` 指导通过、复看或返修重生成。 |
 | **HyperFrames** | 用于结构化视频场景和视觉包装的本地合成 / 渲染路径。 |
 
@@ -206,6 +221,7 @@ v0.1.13 当前摘要：
 - Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
 - Shot 产物页已按 AIGC 视频层、HyperFrames 文字/图形层、FFmpeg 融合层展示提示词、依赖和上传入口，支持用户编辑提示词和参考图并通过后锁定。
 - Shot 产物页已刷新为线性 1-6 步创作者工作台，自动区分口播/知识类和影视/AIGC shot 视频，并直接展示可读、可看、可放大的图片/视频/字幕产物。
+- 本地 IP 数字人口播工具已加入 hotfix 候选：支持 `bobo` / `aster` 角色、音频驱动口型、眨眼、呼吸、点头、手势、字幕和 FFmpeg 合成，用于口播视频 A-roll。
 - JiMeng/Dreamina 视频调用已对齐 AIGC 层提示词，避免将 HyperFrames 文字层或完整工程说明发送给视频模型。
 - 已安装桌面端修复 local runner 登录态切换问题；本地 agent 可以释放 `18080` 并重启为带用户会话的 runner。
 - 即梦 CLI / MCP 登录配置已放到设置页，与文生图片、文生视频 Provider 同类管理；项目页只负责说明和跳转。
@@ -249,6 +265,7 @@ hyperframes-render-service/     可选本地渲染支持
 | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) | 云端 API、Agent Runtime、PlanCompiler、审核门和 local runner 调度。 |
 | [Local Backend Runner MCP](Local-Backend-Runner-MCP) | 本地 agent、runner loop、本地工具、artifact 文件和 MCP provider。 |
 | [Video Creation Workflows](Video-Creation-Workflows) | 口播/知识类与影视/AIGC shot 两条视频创作链路。 |
+| [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render) | 本地 IP 数字人口播工具、角色资产协议、口型/动作时间轴和验证命令。 |
 | [MCP Provider Integration](MCP-Provider-Integration) | 标准 MCP provider 配置、preflight、AIGC 生成结果和 provenance 规则。 |
 | [JiMeng MCP Integration](JiMeng-MCP-Integration) | `mcp/jimeng/server.py`、Dreamina CLI adapter、标准 MCP provider 调用链。 |
 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) | VideoProject、Artifact、Review、Trace 和外部生成结果状态流。 |
@@ -281,6 +298,7 @@ hyperframes-render-service/     可选本地渲染支持
 - 降低非技术创作者的内测上手成本
 - 增强外部生成交付包
 - 丰富 shot 级资产预览和校验
+- 提升本地 IP 数字人 A-roll 的动作自然度和 Live2D 接入能力
 - 更好的素材库复用和影视镜头学习
 - 批量项目工作流
 - 导出后的发布数据和反馈闭环
