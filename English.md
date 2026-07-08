@@ -60,8 +60,8 @@ For creators who do not want to appear on camera but still need a more expressiv
 
 - use existing multi-view IP references, transparent cutouts, or layered character assets
 - generate a local lip-sync timeline from narration audio
-- add automatic blinking, breathing, sentence-end nods, and keyword gestures
-- output `avatar_layer.webm`, `final.mp4`, `avatar_scene.json`, and `render_report.json`
+- add automatic blinking, breathing, sentence-end nods, keyword gestures, left/right arm presentation, foot bounce, and body weight shift
+- output `avatar_layer.webm`, `final.mp4`, `avatar_scene.json`, `narration_prosody_plan.json`, and `render_report.json`
 - compose cleanly with HyperFrames subtitles, cards, charts, and FFmpeg backgrounds
 
 The current built-in characters are `bobo` and `aster`. Bobo is younger, livelier, and more playful; Aster is calmer, more rigorous, and more logic-driven. See [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render) for the asset protocol and validation commands.
@@ -221,7 +221,7 @@ v0.1.13 summary:
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
 - Shot asset pages now show AIGC video layer, HyperFrames text/graphics layer, and FFmpeg fusion plan with editable prompts, reference dependencies, upload slots, and approval locks.
 - Shot pages now auto-select the voice/knowledge or cinematic/AIGC flow, then present each shot as a top-to-bottom 1-6 workflow with direct image/video/subtitle previews and reduced storage-status noise.
-- The local IP talking avatar tool is now part of the hotfix candidate: it supports `bobo` / `aster`, audio-driven lip sync, blinking, breathing, nods, gestures, subtitles, and FFmpeg composition for narration A-roll.
+- The local IP talking avatar tool is now part of the hotfix candidate: it supports `bobo` / `aster`, segmented prosody preview audio, audio-driven lip sync, blinking, breathing, nods, left/right arm gestures, foot bounce, subtitles, and FFmpeg composition for narration A-roll.
 - JiMeng/Dreamina video generation now receives the AIGC layer prompt rather than HyperFrames overlay text or full engineering descriptions.
 - The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - JiMeng CLI / MCP login setup now lives in Settings with text-to-image and text-to-video provider configuration; project pages only explain and link to Settings.

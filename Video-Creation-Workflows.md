@@ -151,7 +151,8 @@ Dreamina/JiMeng 视频调用必须使用 AIGC 层提示词。系统会优先读�
 
 - 输入 `characterId`、口播脚本、口播音频、字幕和背景。
 - 本地生成 `audio_analysis.json`、`lip_sync_timeline.json`、`motion_timeline.json` 和 `avatar_scene.json`。
-- `svg2d` renderer 使用波波 / 阿斯特参考图 cutout，叠加口型、眨眼、呼吸、点头和关键词手势。
+- `svg2d` renderer 使用波波 / 阿斯特参考图 cutout，叠加口型、眨眼、呼吸、点头、左右手/双手展示、脚步弹跳、重心变化和关键词手势。
+- 没有上传口播音频时，本地预览音频会生成 `narration_prosody_plan.json`，按角色分段调整语速、停顿、音量和强调方式；它用于口型和节奏预览，不等同于生产级真人配音。
 - FFmpeg 合成 `avatar_layer.webm`、字幕、背景和口播音频，输出 `final.mp4`。
 - 该工具不调用 AIGC 视频模型，适合稳定 A-roll；AIGC 层仍可作为背景、b-roll 或情绪素材配合使用。
 

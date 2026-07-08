@@ -60,8 +60,8 @@ v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candid
 
 - 使用已有 IP 多视角图、参考图、透明 cutout 或分层资产
 - 根据口播音频生成本地口型时间轴
-- 自动生成眨眼、呼吸、句尾点头和关键词手势
-- 输出 `avatar_layer.webm`、`final.mp4`、`avatar_scene.json` 和 `render_report.json`
+- 自动生成眨眼、呼吸、句尾点头、关键词手势、左右手展示、脚步弹跳和重心变化
+- 输出 `avatar_layer.webm`、`final.mp4`、`avatar_scene.json`、`narration_prosody_plan.json` 和 `render_report.json`
 - 与 HyperFrames 的字幕、卡片、图表和 FFmpeg 合成流程衔接
 
 当前内置 `bobo` 和 `aster` 两个角色。波波偏年轻、生动、活泼；阿斯特偏沉稳、严谨、逻辑性强。详细资产协议和验证命令见 [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)。
@@ -221,7 +221,7 @@ v0.1.13 当前摘要：
 - Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
 - Shot 产物页已按 AIGC 视频层、HyperFrames 文字/图形层、FFmpeg 融合层展示提示词、依赖和上传入口，支持用户编辑提示词和参考图并通过后锁定。
 - Shot 产物页已刷新为线性 1-6 步创作者工作台，自动区分口播/知识类和影视/AIGC shot 视频，并直接展示可读、可看、可放大的图片/视频/字幕产物。
-- 本地 IP 数字人口播工具已加入 hotfix 候选：支持 `bobo` / `aster` 角色、音频驱动口型、眨眼、呼吸、点头、手势、字幕和 FFmpeg 合成，用于口播视频 A-roll。
+- 本地 IP 数字人口播工具已加入 hotfix 候选：支持 `bobo` / `aster` 角色、分段 prosody 预览声音、音频驱动口型、眨眼、呼吸、点头、左右手/双手/脚步动作、字幕和 FFmpeg 合成，用于口播视频 A-roll。
 - JiMeng/Dreamina 视频调用已对齐 AIGC 层提示词，避免将 HyperFrames 文字层或完整工程说明发送给视频模型。
 - 已安装桌面端修复 local runner 登录态切换问题；本地 agent 可以释放 `18080` 并重启为带用户会话的 runner。
 - 即梦 CLI / MCP 登录配置已放到设置页，与文生图片、文生视频 Provider 同类管理；项目页只负责说明和跳转。

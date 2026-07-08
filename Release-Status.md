@@ -12,7 +12,7 @@ The `release` branch is the initial closed beta launch baseline for controlled t
 
 The release branch also includes the shot workspace refresh: each shot opens as a linear 1-6 creator review flow and automatically switches between voice / knowledge video and cinematic / AIGC shot video. Users see readable scripts, reference images, AIGC layer prompts, HyperFrames layer prompts, subtitle timelines, upload slots, and playable final media instead of raw `local://` paths or success-only artifact registration messages.
 
-The hotfix candidate also adds `LocalIpTalkingAvatarRenderTool`, a deterministic local IP talking-avatar renderer for voice / knowledge video A-roll. It uses existing IP character assets, narration audio, subtitles, and background media to render Bobo / Aster style cartoon talking-avatar videos locally. This is not an AIGC video provider and must not be positioned as text-to-video, image-to-video, realistic human avatar generation, or Dreamina/JiMeng generation.
+The hotfix candidate also adds `LocalIpTalkingAvatarRenderTool`, a deterministic local IP talking-avatar renderer for voice / knowledge video A-roll. It uses existing IP character assets, narration audio, subtitles, and background media to render Bobo / Aster style cartoon talking-avatar videos locally. It also emits segmented preview prosody plans and richer left/right arm, foot-bounce, and body-weight-shift motion timelines. This is not an AIGC video provider and must not be positioned as text-to-video, image-to-video, realistic human avatar generation, or Dreamina/JiMeng generation.
 
 For creator-facing real AIGC trials, run the readiness gate in the target environment and require `GO` before inviting users.
 
@@ -74,7 +74,7 @@ Treat an artifact as fallback when:
 ## Current Known Limits
 
 - Real AIGC generation depends on local provider login, credits, rate limits, and provider CLI/UI stability.
-- Local IP talking-avatar quality depends on the quality of the provided IP assets and narration audio. The first executable mode is `svg2d`; `live2d` is protocol-reserved until real Cubism assets and a renderer bridge are available.
+- Local IP talking-avatar quality depends on the quality of the provided IP assets and narration audio. The first executable mode is `svg2d`; it now provides segmented local prosody preview and richer limb motion overlays, but `live2d` is still protocol-reserved until real Cubism assets and a renderer bridge are available.
 - Video QA is deterministic frame metrics plus shot spec lint. OCR, ASR, PyIQA, and VLM judging are schema-ready but not bundled, so subtle story/identity failures may still need human review.
 - The automated repair loop is policy-complete for closed beta, but actual provider-side regeneration quality still depends on JiMeng/Dreamina behavior and reference asset quality.
 - Windows packaging is not a primary closed beta path.
