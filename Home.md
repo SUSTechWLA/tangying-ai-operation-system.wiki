@@ -267,6 +267,9 @@ hyperframes-render-service/     可选本地渲染支持
 | [Local Backend Runner MCP](Local-Backend-Runner-MCP) | 本地 agent、runner loop、本地工具、artifact 文件和 MCP provider。 |
 | [Video Creation Workflows](Video-Creation-Workflows) | 口播/知识类与影视/AIGC shot 两条视频创作链路。 |
 | [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render) | 本地 IP 数字人口播工具、角色资产协议、口型/动作时间轴和验证命令。 |
+| [工具边界](Tool-Boundary) | Agent Core、Cloud Native Tool、Local Native Tool、MCP Provider Tool、HTTP / Queue / Legacy 边界。 |
+| [Fresh Knowledge Policy](Fresh-Knowledge-Policy) | 新闻搜索 / fresh knowledge 的正负向触发、Retriever 过滤和 Guard 拦截策略。 |
+| [Local Native Tool vs MCP Provider](Local-Tool-vs-MCP-Provider) | 本地原生工具与标准 MCP Provider 的边界，以及新增 CLI / AIGC provider 的接入方式。 |
 | [MCP Provider Integration](MCP-Provider-Integration) | 标准 MCP provider 配置、preflight、AIGC 生成结果和 provenance 规则。 |
 | [JiMeng MCP Integration](JiMeng-MCP-Integration) | `mcp/jimeng/server.py`、Dreamina CLI adapter、标准 MCP provider 调用链。 |
 | [Data Artifacts Review Gates](Data-Artifacts-Review-Gates) | VideoProject、Artifact、Review、Trace 和外部生成结果状态流。 |

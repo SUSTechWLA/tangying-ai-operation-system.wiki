@@ -19,6 +19,9 @@
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - [视频抽帧 QA](Video-Frame-QA)
+- [工具边界](Tool-Boundary)
+- [Fresh Knowledge Policy](Fresh-Knowledge-Policy)
+- [Local Native Tool vs MCP Provider](Local-Tool-vs-MCP-Provider)
 - [MCP Provider Integration](MCP-Provider-Integration)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)
@@ -30,6 +33,7 @@
 - 影视化 AIGC shot 视频
 - Cloud orchestration
 - Local runner execution
+- ToolManifest boundary
 - JiMeng MCP
 - Local IP talking avatar
 - Shot-level video QA

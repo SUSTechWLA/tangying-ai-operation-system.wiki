@@ -28,10 +28,13 @@ flowchart LR
 2. [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)：理解云端怎么把用户需求变成可执行计划。
 3. [Local Backend Runner MCP](Local-Backend-Runner-MCP)：理解本地 runner、local tools 和 MCP provider。
 4. [Video Creation Workflows](Video-Creation-Workflows)：理解两种视频类型和 profile/preflight。
-5. [视频抽帧 QA](Video-Frame-QA)：理解成片抽帧、shot 级指标和返修计划。
-6. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成标准 MCP provider。
-7. [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)：理解项目、产物、审核门和 trace 的状态流。
-8. [版本管理与发布规范](Version-Management)：理解 develop_go、release、README 和 tag 的协作规则。
+5. [工具边界](Tool-Boundary)：理解 Agent Core、Cloud Native Tool、Local Native Tool、MCP Provider Tool、HTTP / Queue / Legacy 的职责边界。
+6. [Fresh Knowledge Policy](Fresh-Knowledge-Policy)：理解新闻搜索和 fresh knowledge 如何被 `KnowledgePolicy`、`HybridToolRetriever`、`PlanGuard` 三层控制。
+7. [Local Native Tool vs MCP Provider](Local-Tool-vs-MCP-Provider)：理解新增 CLI / AIGC provider 为什么必须走标准 MCP。
+8. [视频抽帧 QA](Video-Frame-QA)：理解成片抽帧、shot 级指标和返修计划。
+9. [JiMeng MCP Integration](JiMeng-MCP-Integration)：理解即梦 CLI 如何被包装成标准 MCP provider。
+10. [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)：理解项目、产物、审核门和 trace 的状态流。
+11. [版本管理与发布规范](Version-Management)：理解 develop_go、release、README 和 tag 的协作规则。
 
 ## 仓库结构
 
@@ -108,6 +111,9 @@ go test ./...
 | Agent plan、审核门、工具选择、PlanCompiler | [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime) |
 | 本地工具、runner、文件上传、local:// artifact | [Local Backend Runner MCP](Local-Backend-Runner-MCP) |
 | 两种视频类型、profile、preflight、skill/workflow | [Video Creation Workflows](Video-Creation-Workflows) |
+| ToolManifest、Agent Core、Native/MCP/HTTP/Queue/Legacy 边界 | [工具边界](Tool-Boundary) |
+| 新闻搜索误触发、fresh knowledge 策略、no-web policy | [Fresh Knowledge Policy](Fresh-Knowledge-Policy) |
+| 新 CLI / AIGC provider、本地原生工具和 MCP provider 边界 | [Local Native Tool vs MCP Provider](Local-Tool-vs-MCP-Provider) |
 | 成片抽帧 QA、shot 级指标、返修计划 | [视频抽帧 QA](Video-Frame-QA) |
 | 即梦 CLI、标准 MCP provider、新 CLI 能力接入 | [JiMeng MCP Integration](JiMeng-MCP-Integration) |
 | 分支、tag、release README 更新 | [版本管理与发布规范](Version-Management) |
@@ -130,6 +136,9 @@ go test ./...
 - [Cloud Backend Agent Runtime](Cloud-Backend-Agent-Runtime)
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
+- [工具边界](Tool-Boundary)
+- [Fresh Knowledge Policy](Fresh-Knowledge-Policy)
+- [Local Native Tool vs MCP Provider](Local-Tool-vs-MCP-Provider)
 - [视频抽帧 QA](Video-Frame-QA)
 - [JiMeng MCP Integration](JiMeng-MCP-Integration)
 - [Data Artifacts Review Gates](Data-Artifacts-Review-Gates)

@@ -38,6 +38,33 @@ curl -X PUT http://127.0.0.1:18080/api/local/mcp-providers \
 | `toolPrefix` | 逻辑工具名前缀。例：系统调用 `jimeng.generate_video`，远端实际收到 `generate_video`。 |
 | `toolNameMap` | 显式工具名映射。例：`{"jimeng.generate_video":"video_create"}`。优先级高于 `toolPrefix`。 |
 | `enabled` | 是否启用。 |
+| `enabledTools` | 只允许这些逻辑工具名进入 discovery / 调用；为空时表示不限制。 |
+| `disabledTools` | 禁用这些逻辑工具名，优先级高于 `enabledTools`。 |
+| `timeout` | provider 初始化、`tools/list` 和 `tools/call` 的默认超时。 |
+| `approvalMode` | provider 调用审批模式，例如 `before_execute`。 |
+
+## Discovery 到 ToolManifest
+
+本地 Agent 对启用的 provider 执行 `initialize` 和 `tools/list`，然后把 MCP tool 转成系统唯一逻辑工具模型 `ToolManifest`：
+
+| `ToolManifest` 字段 | 来源 |
+|---|---|
+| `name` | `toolNameMap` 映射结果，或 `toolPrefix + remoteToolName`。 |
+| `description` | MCP `tools/list` 的 description。 |
+| `boundary` | 固定为 `mcp_provider`。 |
+| `executionPlane` | 固定为 `local`。 |
+| `requiresUserDevice` | 固定为 `true`。 |
+| `provider` | provider 配置中的 `id`。 |
+| `transport` | provider 配置中的 `transport`。 |
+| `timeout` | provider 配置中的 `timeout`。 |
+| `parameters` | MCP `inputSchema`。 |
+| `output` | MCP `outputSchema`，如 provider 提供。 |
+| `localCommand` | 固定为 `LOCAL_MCP_TOOL_CALL`。 |
+| `providerBinding` | `providerId`、远端 tool name、逻辑 tool name、`toolPrefix`、`toolNameMap`。 |
+
+Discovery 结果进入 Tool Catalog / `HybridToolRetriever` / `PlanGuard` / `PlanCompiler` 统一链路。Planner 只看到逻辑工具名和能力，不直接知道 provider 的 CLI、HTTP endpoint 或本地命令细节。
+
+Provider 不可用时，discovery 必须返回明确错误并写 trace，不允许 panic；`disabledTools` 命中的工具不会进入候选。
 
 ## 即梦 Python MCP
 
