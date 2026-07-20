@@ -6,9 +6,9 @@
 
 躺营 AI 视频创作助手（Tangying AI Video Creation Assistant，内部简称 Tangying AIOS）是一个面向视频创作者的 AI 视频创作工具。它把“一句话视频需求”拆成可审核、可回填、可追踪、可导出的视频项目：云端负责 Agent 编排和创作计划，本地客户端负责素材、文件、渲染和最终交付。
 
-当前 release 版本为 v0.1.13，定位为 closed beta 即梦 CLI 设置归一、桌面端 local runner hotfix、shot 生产流水线加固和 shot 产物工作台刷新版本。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
+当前 release 版本为 [v0.2.0](https://github.com/SUSTechWLA/tangying-ai-operation-system/releases/tag/v0.2.0)，定位为 Creator Studio、持久化 Shot 审核、分层视频生产和默认 3D 树懒 A-roll 的 closed beta 桌面发布版。当前可用性、真实创作者内测门槛和 fallback 判断见 [Release Status](Release-Status)；安装和排障见 [Closed Beta Runbook](Closed-Beta-Runbook)；完整版本历史见 [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)。
 
-v0.1.13 保留 v0.1.11 的 semantic shot split、3-15 秒 duration gate、candidate 级 QA、保守 repair loop、accepted shot final assembly gate、全局音频/字幕处理、final QA、provenance 和 diagnostics，并保留 v0.1.12 的桌面端 local runner 重启修复。本版把即梦 CLI / MCP 登录配置归入设置页，和文生图片、文生视频 Provider 一起管理；项目页只保留说明和跳转按钮，启动体检默认自动运行且只展示未就绪或需留意的问题。当前 release 分支还补齐了 shot 分层素材包和创作者产物工作台：AIGC 生成无文字背景或局部动态，HyperFrames 渲染精确中文文字和关键帧，FFmpeg 融合完整 shot；用户端按 1-6 步线性校对剧本/口播、参考图、AIGC 层、HyperFrames 层、字幕时间轴、上传回填和完整视频预览。真实 AIGC 创作者试用前，还需要在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
+v0.2.0 将六步 Creator Studio、semantic shot split、candidate QA、repair loop、accepted-shot assembly、全局音频/字幕、final QA、provenance 和 diagnostics 固化为统一发布基线。Shot 生产按 AIGC、HyperFrames 和 FFmpeg 分层；默认口播资产固化为唯一 Blender 树懒母版、共享暖色演播室、运行时 GLB、统一资产清单和参考声音。macOS Apple Silicon 与 Intel 安装包都使用英文文件名并由 GitHub Release 发布。真实 AIGC 创作者试用前，仍必须在已启动 local agent、HyperFrames、真实 AIGC MCP provider 和模型 provider 的环境中运行 readiness gate 并得到 `GO`。
 
 ![躺营登录入口](assets/auth-screen.png)
 
@@ -216,13 +216,15 @@ sequenceDiagram
 
 ## 当前 release 状态
 
-v0.1.13 当前摘要：
+v0.2.0 当前摘要：
 
-- Release 分支已作为 closed beta shot pipeline hardening、桌面端 local runner hotfix 和即梦 CLI 设置归一基线发布。
+- Release 分支已作为六步 Creator Studio、持久化 Shot 审核、fail-closed 交付和桌面端 local runner 的 closed beta 基线发布。
+- GitHub 最新 Release 已更新为 [v0.2.0](https://github.com/SUSTechWLA/tangying-ai-operation-system/releases/tag/v0.2.0)，提供 Apple Silicon arm64 与 Intel x64 两个 macOS DMG。
+- 默认 A-roll 固化为唯一 3D 树懒角色母版与共享暖色演播室；重复角色、旧预览、外部演播室贴图和低质量生成视频不进入 release。
 - Closed beta 视频流水线已具备 semantic shot split、candidate QA、repair loop、accepted candidate gate、FFmpeg final assembly、global audio/subtitle、final QA、diagnostics 和 provenance。
 - Shot 产物页已按 AIGC 视频层、HyperFrames 文字/图形层、FFmpeg 融合层展示提示词、依赖和上传入口，支持用户编辑提示词和参考图并通过后锁定。
 - Shot 产物页已刷新为线性 1-6 步创作者工作台，自动区分口播/知识类和影视/AIGC shot 视频，并直接展示可读、可看、可放大的图片/视频/字幕产物。
-- 本地 IP 数字人口播工具已加入 hotfix 候选：支持 `bobo` / `aster` 角色、分段 prosody 预览声音、音频驱动口型、眨眼、呼吸、点头、左右手/双手/脚步动作、字幕和 FFmpeg 合成，用于口播视频 A-roll。
+- 本地 IP A-roll 路径可从规范树懒母版输出 1080p CFR 30fps 视频、口型与动作计划、绑定/渲染报告和媒体 QA 证据，不依赖 AIGC 视频调用。
 - JiMeng/Dreamina 视频调用已对齐 AIGC 层提示词，避免将 HyperFrames 文字层或完整工程说明发送给视频模型。
 - 已安装桌面端修复 local runner 登录态切换问题；本地 agent 可以释放 `18080` 并重启为带用户会话的 runner。
 - 即梦 CLI / MCP 登录配置已放到设置页，与文生图片、文生视频 Provider 同类管理；项目页只负责说明和跳转。

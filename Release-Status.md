@@ -1,6 +1,6 @@
 # Release Status
 
-Current release: `v0.1.13`
+Current release: `v0.2.0`
 
 Status: **initial closed beta launch-ready for controlled technical users; real creator trials require readiness `GO`.**
 
@@ -8,11 +8,13 @@ Status: **initial closed beta launch-ready for controlled technical users; real 
 
 The `release` branch is the initial closed beta launch baseline for controlled technical users. The system can run the fallback smoke path without real AIGC provider accounts, and it can produce local preview artifacts, semantic shot split metadata, structured shot QA reports, machine-readable repair plans, accepted-shot assembly plans, provenance labels, and diagnostics packages.
 
-`v0.1.13` keeps the packaged desktop local runner restart fix and consolidates JiMeng CLI/MCP setup into Settings, alongside text-to-image and text-to-video provider configuration. Project pages now keep JiMeng guidance minimal, run startup checks automatically, show only unresolved or warning items, and link to Settings instead of exposing setup/tool commands.
+`v0.2.0` consolidates the complete creator-facing six-step workspace, durable Shot review and assembly, fail-closed delivery, layered AIGC/HyperFrames/FFmpeg production, JiMeng settings, and the packaged desktop local runner restart fix into one versioned release baseline.
 
-The release branch also includes the shot workspace refresh: each shot opens as a linear 1-6 creator review flow and automatically switches between voice / knowledge video and cinematic / AIGC shot video. Users see readable scripts, reference images, AIGC layer prompts, HyperFrames layer prompts, subtitle timelines, upload slots, and playable final media instead of raw `local://` paths or success-only artifact registration messages.
+The release branch now also includes the shot workspace refresh: each shot opens as a linear 1-6 creator review flow and automatically switches between voice / knowledge video and cinematic / AIGC shot video. Users see readable scripts, reference images, AIGC layer prompts, HyperFrames layer prompts, subtitle timelines, upload slots, and playable final media instead of raw `local://` paths or success-only artifact registration messages.
 
-The hotfix candidate also adds `LocalIpTalkingAvatarRenderTool`, a deterministic local IP talking-avatar renderer for voice / knowledge video A-roll. It uses existing IP character assets, narration audio, subtitles, and background media to render Bobo / Aster style cartoon talking-avatar videos locally. It also emits segmented preview prosody plans and richer left/right arm, foot-bounce, and body-weight-shift motion timelines. This is not an AIGC video provider and must not be positioned as text-to-video, image-to-video, realistic human avatar generation, or Dreamina/JiMeng generation.
+The release includes the canonical sloth A-roll path. It loads the approved Blender master into the warm studio, drives body, wrist, independent three-segment digits, visemes, and facial controls from the script timeline, uses the pinned reference voice, and composes a final MP4 locally with FFmpeg. This path is deterministic local rendering, not AIGC video generation.
+
+Desktop installers are built from the matching `v0.2.0` tag. macOS artifacts use English filenames containing the version and architecture; unsigned closed-beta builds may still require approval in macOS Privacy & Security.
 
 For creator-facing real AIGC trials, run the readiness gate in the target environment and require `GO` before inviting users.
 
@@ -49,7 +51,7 @@ decision: GO
 - Final assembly consumes only accepted candidate artifacts, normalizes clips with FFmpeg, then handles global voiceover, BGM ducking, subtitle timeline, loudness, final transcode, and final QA.
 - Shot material packages expose `aigcPlan`, `hyperframesPlan`, and `ffmpegFusionPlan` so users can generate text-free AIGC backgrounds or partial videos, keep exact Chinese text in HyperFrames, and merge layers with FFmpeg.
 - Shot pages let users inspect actual generated media: reference/storyboard images can be enlarged, video artifacts can be played in a large modal, subtitles are displayed as a readable timeline, and only actionable status messages are shown.
-- `local_ip_talking_avatar_render` is registered when the local runner advertises IP avatar rendering. It must generate timeline files, an avatar layer, `final.mp4`, and `render_report.json`; no AIGC video generation dependency is allowed for this tool.
+- Local IP A-roll rendering can generate a 1080p CFR 30fps video, motion and viseme plans, rig/render reports, and media QA evidence from the canonical sloth master without AIGC video calls.
 - External AIGC video calls use the AIGC layer prompt (`aigcPrompt`, `aigcVideoPrompt`, or `aigcPlan.prompt`) before falling back to legacy prompt fields, so JiMeng/Dreamina is not sent HyperFrames text-layer copy.
 - At least one AIGC video MCP provider is healthy when real creator trials are planned.
 - OpenAI-compatible model provider routes are configured for the selected workflow.
@@ -74,7 +76,7 @@ Treat an artifact as fallback when:
 ## Current Known Limits
 
 - Real AIGC generation depends on local provider login, credits, rate limits, and provider CLI/UI stability.
-- Local IP talking-avatar quality depends on the quality of the provided IP assets and narration audio. The first executable mode is `svg2d`; it now provides segmented local prosody preview and richer limb motion overlays, but `live2d` is still protocol-reserved until real Cubism assets and a renderer bridge are available.
+- Local IP avatar preview narration can fall back to segmented macOS speech with varied rate, pauses, and emphasis. It is useful for timing and lip-sync previews but is not production-quality voice acting.
 - Video QA is deterministic frame metrics plus shot spec lint. OCR, ASR, PyIQA, and VLM judging are schema-ready but not bundled, so subtle story/identity failures may still need human review.
 - The automated repair loop is policy-complete for closed beta, but actual provider-side regeneration quality still depends on JiMeng/Dreamina behavior and reference asset quality.
 - Windows packaging is not a primary closed beta path.
@@ -83,6 +85,7 @@ Treat an artifact as fallback when:
 ## Release Documentation
 
 - Current setup: [Closed Beta Runbook](Closed-Beta-Runbook)
+- Desktop downloads: [v0.2.0 GitHub Release](https://github.com/SUSTechWLA/tangying-ai-operation-system/releases/tag/v0.2.0)
 - Local IP talking avatar tool: [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
 - Historical changes: [Changelog](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md)
 - Version rules: [Version Management](Version-Management)

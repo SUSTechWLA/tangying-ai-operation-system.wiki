@@ -6,9 +6,9 @@
 
 Tangying AI Video Creation Assistant is an AI video creation tool for creators. It turns a one-line video idea into a reviewable, refillable, traceable, and exportable video project: the cloud handles agent orchestration and creative planning, while the local client handles assets, files, rendering, and final delivery. The internal shorthand Tangying AIOS is kept for technical naming compatibility.
 
-The current release is v0.1.13, a closed-beta JiMeng CLI settings consolidation, desktop local runner hotfix, shot pipeline hardening, and shot workspace refresh release. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
+The current release is [v0.2.0](https://github.com/SUSTechWLA/tangying-ai-operation-system/releases/tag/v0.2.0), a closed-beta desktop release for Creator Studio, durable Shot review, layered video production, and the canonical 3D sloth A-roll. Current launch criteria live in [Release Status](Release-Status), setup and troubleshooting live in [Closed Beta Runbook](Closed-Beta-Runbook), and detailed release history lives in the repository [CHANGELOG](https://github.com/SUSTechWLA/tangying-ai-operation-system/blob/release/CHANGELOG.md).
 
-v0.1.13 keeps the v0.1.11 semantic shot split, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, global audio/subtitle handling, final QA, diagnostics, and provenance. It also keeps the v0.1.12 local runner restart fix, moves JiMeng CLI / MCP login setup into Settings alongside text-to-image and text-to-video provider configuration, keeps project-page startup checks focused on unresolved or warning items, and adds layered shot material packages: AIGC creates text-free backgrounds or partial motion, HyperFrames renders exact Chinese text and keyframes, and FFmpeg fuses the complete shot. The shot page now reads as a linear 1-6 creator workflow with image enlargement, large video playback, subtitle timelines, step-local upload/backfill actions, and reduced technical noise. Dreamina/JiMeng video calls route the AIGC layer prompt first instead of HyperFrames text-layer copy.
+v0.2.0 consolidates the six-step Creator Studio, semantic shot split, candidate QA, scoped repair loops, accepted-shot assembly, global audio/subtitle handling, final QA, diagnostics, and provenance into one release baseline. Shot production is separated into AIGC, HyperFrames, and FFmpeg layers. The default narration asset is one canonical Blender sloth master, one shared warm studio, one runtime GLB, one asset manifest, and one reference voice. Apple Silicon and Intel macOS installers use English filenames and are published through GitHub Releases. Real AIGC creator trials still require a readiness `GO` in the target provider environment.
 
 ![Tangying sign-in screen](assets/auth-screen.png)
 
@@ -216,13 +216,15 @@ A rejected script, broken preview, missing shot result, or stale downstream arti
 
 ## Current Release Status
 
-v0.1.13 summary:
+v0.2.0 summary:
 
-- The release branch is now the closed beta shot pipeline hardening, desktop local runner hotfix, and JiMeng CLI settings consolidation baseline.
+- The release branch is now the closed-beta baseline for the six-step Creator Studio, durable Shot review, fail-closed delivery, and the packaged desktop local runner.
+- The latest GitHub Release is [v0.2.0](https://github.com/SUSTechWLA/tangying-ai-operation-system/releases/tag/v0.2.0), with separate macOS DMGs for Apple Silicon arm64 and Intel x64.
+- The default A-roll is one canonical 3D sloth master and one shared warm studio; duplicate characters, obsolete previews, external studio textures, and low-quality generated video assets are excluded from release.
 - The video pipeline now has semantic shot splitting, 3-15 second duration gates, candidate-level shot QA, scoped repair loops, accepted-candidate final assembly gates, FFmpeg final assembly, global audio/subtitle handling, final QA, diagnostics, and provenance.
 - Shot asset pages now show AIGC video layer, HyperFrames text/graphics layer, and FFmpeg fusion plan with editable prompts, reference dependencies, upload slots, and approval locks.
 - Shot pages now auto-select the voice/knowledge or cinematic/AIGC flow, then present each shot as a top-to-bottom 1-6 workflow with direct image/video/subtitle previews and reduced storage-status noise.
-- The local IP talking avatar tool is now part of the hotfix candidate: it supports `bobo` / `aster`, segmented prosody preview audio, audio-driven lip sync, blinking, breathing, nods, left/right arm gestures, foot bounce, subtitles, and FFmpeg composition for narration A-roll.
+- The local IP A-roll path can render 1080p CFR 30fps output, viseme and motion plans, rig/render reports, and media QA evidence from the canonical sloth master without AIGC video calls.
 - JiMeng/Dreamina video generation now receives the AIGC layer prompt rather than HyperFrames overlay text or full engineering descriptions.
 - The installed desktop app now handles local runner session handoff cleanly, releasing `18080` and restarting the bundled runner with the logged-in user session.
 - JiMeng CLI / MCP login setup now lives in Settings with text-to-image and text-to-video provider configuration; project pages only explain and link to Settings.
