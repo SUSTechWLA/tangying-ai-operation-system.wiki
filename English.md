@@ -30,6 +30,7 @@ Most AI video tools stop at "send a prompt and wait." Tangying AI Video Creation
 - **External model handoff**: users can copy prompts and reference information to third-party model websites, then upload generated results back into the project.
 - **Optional JiMeng MCP automation**: once Dreamina CLI is installed and logged in, users can enable local JiMeng MCP so the orchestration layer can generate AIGC assets through their own Dreamina account.
 - **Local IP talking avatars**: Bobo, Aster, and future brand IP characters can generate deterministic A-roll from local character assets, narration audio, subtitles, and backgrounds without AIGC video generation.
+- **Canonical 3D sloth A-roll**: the release tree pins one Blender character master and one texture-free, demo-audio-free warm studio under English-only asset paths. See [Default IP A-roll Assets](Default-IP-Aroll-Assets).
 - **Shot-level video QA**: rendered videos are sampled through a standard Video QA MCP service, measured, and summarized per shot to catch text overlap, crowded lower-thirds, and visually confusing frames before delivery.
 - **Traceable artifacts**: each output is tied to a project, shot, stage, and review state.
 - **Readable shot workspace**: shot pages show actual images, videos, subtitle timelines, prompts, and upload slots instead of raw `local://` paths or registration-only status messages.

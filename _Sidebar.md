@@ -18,6 +18,7 @@
 - [Local Backend Runner MCP](Local-Backend-Runner-MCP)
 - [Video Creation Workflows](Video-Creation-Workflows)
 - [Local IP Talking Avatar Render](Local-IP-Talking-Avatar-Render)
+- [Default IP A-roll Assets](Default-IP-Aroll-Assets)
 - [视频抽帧 QA](Video-Frame-QA)
 - [工具边界](Tool-Boundary)
 - [Fresh Knowledge Policy](Fresh-Knowledge-Policy)
